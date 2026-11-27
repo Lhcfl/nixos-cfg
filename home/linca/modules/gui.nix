@@ -9,6 +9,8 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
+    linca.agents.enable = true;
+
     funkcia.hm.gui.components.gnome.enable = true;
     home.sessionVariables = {
       # fix ngl 渲染器会在分数缩放的时候产生锯齿

@@ -1111,7 +1111,7 @@ list of string | {start: {line: 4378, column: 8}, end: {line: 4379, column: 15}}
 string | {start: {line: 4402, column: 8}, end: {line: 4403, column: 7}} |  |
 | text | Default: | {start: {line: 4407, column: 2}, end: {line: 4407, column: 10}} |  |
 | text | Declared by: | {start: {line: 4414, column: 2}, end: {line: 4414, column: 14}} |  |
-| text | Whether to enable 当这台机器上有自己 …/trust/linca.pk.asc 对应的私钥的时候启用
+| text | Whether to enable many agents
 . | {start: {line: 4421, column: 1}, end: {line: 4422, column: 3}} |  |
 | text | Type: | {start: {line: 4426, column: 2}, end: {line: 4426, column: 7}} |  |
 | text | 
@@ -1119,41 +1119,49 @@ boolean | {start: {line: 4426, column: 8}, end: {line: 4427, column: 8}} |  |
 | text | Default: | {start: {line: 4431, column: 2}, end: {line: 4431, column: 10}} |  |
 | text | Example: | {start: {line: 4439, column: 2}, end: {line: 4439, column: 10}} |  |
 | text | Declared by: | {start: {line: 4445, column: 2}, end: {line: 4445, column: 14}} |  |
-| text | Whether to enable packages for play. | {start: {line: 4454, column: 1}, end: {line: 4454, column: 38}} |  |
-| text | Type: | {start: {line: 4458, column: 2}, end: {line: 4458, column: 7}} |  |
+| text | Whether to enable 当这台机器上有自己 …/trust/linca.pk.asc 对应的私钥的时候启用
+. | {start: {line: 4454, column: 1}, end: {line: 4455, column: 3}} |  |
+| text | Type: | {start: {line: 4459, column: 2}, end: {line: 4459, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4458, column: 8}, end: {line: 4459, column: 8}} |  |
-| text | Default: | {start: {line: 4463, column: 2}, end: {line: 4463, column: 10}} |  |
-| text | Example: | {start: {line: 4471, column: 2}, end: {line: 4471, column: 10}} |  |
-| text | Declared by: | {start: {line: 4477, column: 2}, end: {line: 4477, column: 14}} |  |
-| text | Whether to enable connect to my personal webdav and etc. | {start: {line: 4486, column: 1}, end: {line: 4486, column: 58}} |  |
-| text | Type: | {start: {line: 4490, column: 2}, end: {line: 4490, column: 7}} |  |
+boolean | {start: {line: 4459, column: 8}, end: {line: 4460, column: 8}} |  |
+| text | Default: | {start: {line: 4464, column: 2}, end: {line: 4464, column: 10}} |  |
+| text | Example: | {start: {line: 4472, column: 2}, end: {line: 4472, column: 10}} |  |
+| text | Declared by: | {start: {line: 4478, column: 2}, end: {line: 4478, column: 14}} |  |
+| text | Whether to enable packages for play. | {start: {line: 4487, column: 1}, end: {line: 4487, column: 38}} |  |
+| text | Type: | {start: {line: 4491, column: 2}, end: {line: 4491, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4490, column: 8}, end: {line: 4491, column: 8}} |  |
-| text | Default: | {start: {line: 4495, column: 2}, end: {line: 4495, column: 10}} |  |
-| text | Example: | {start: {line: 4503, column: 2}, end: {line: 4503, column: 10}} |  |
-| text | Declared by: | {start: {line: 4509, column: 2}, end: {line: 4509, column: 14}} |  |
-| text | Whether to enable SOPS configs. | {start: {line: 4518, column: 1}, end: {line: 4518, column: 33}} |  |
-| text | Type: | {start: {line: 4522, column: 2}, end: {line: 4522, column: 7}} |  |
+boolean | {start: {line: 4491, column: 8}, end: {line: 4492, column: 8}} |  |
+| text | Default: | {start: {line: 4496, column: 2}, end: {line: 4496, column: 10}} |  |
+| text | Example: | {start: {line: 4504, column: 2}, end: {line: 4504, column: 10}} |  |
+| text | Declared by: | {start: {line: 4510, column: 2}, end: {line: 4510, column: 14}} |  |
+| text | Whether to enable connect to my personal webdav and etc. | {start: {line: 4519, column: 1}, end: {line: 4519, column: 58}} |  |
+| text | Type: | {start: {line: 4523, column: 2}, end: {line: 4523, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4522, column: 8}, end: {line: 4523, column: 8}} |  |
-| text | Default: | {start: {line: 4527, column: 2}, end: {line: 4527, column: 10}} |  |
-| text | Example: | {start: {line: 4535, column: 2}, end: {line: 4535, column: 10}} |  |
-| text | Declared by: | {start: {line: 4541, column: 2}, end: {line: 4541, column: 14}} |  |
-| text | Whether to enable LaTeX toolchain (tectonic + TeX Live/latexmk). | {start: {line: 4550, column: 1}, end: {line: 4550, column: 66}} |  |
-| text | Type: | {start: {line: 4554, column: 2}, end: {line: 4554, column: 7}} |  |
+boolean | {start: {line: 4523, column: 8}, end: {line: 4524, column: 8}} |  |
+| text | Default: | {start: {line: 4528, column: 2}, end: {line: 4528, column: 10}} |  |
+| text | Example: | {start: {line: 4536, column: 2}, end: {line: 4536, column: 10}} |  |
+| text | Declared by: | {start: {line: 4542, column: 2}, end: {line: 4542, column: 14}} |  |
+| text | Whether to enable SOPS configs. | {start: {line: 4551, column: 1}, end: {line: 4551, column: 33}} |  |
+| text | Type: | {start: {line: 4555, column: 2}, end: {line: 4555, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4554, column: 8}, end: {line: 4555, column: 8}} |  |
-| text | Default: | {start: {line: 4559, column: 2}, end: {line: 4559, column: 10}} |  |
-| text | Example: | {start: {line: 4567, column: 2}, end: {line: 4567, column: 10}} |  |
-| text | Declared by: | {start: {line: 4573, column: 2}, end: {line: 4573, column: 14}} |  |
-| text | Whether to enable packages for work. | {start: {line: 4582, column: 1}, end: {line: 4582, column: 38}} |  |
-| text | Type: | {start: {line: 4586, column: 2}, end: {line: 4586, column: 7}} |  |
+boolean | {start: {line: 4555, column: 8}, end: {line: 4556, column: 8}} |  |
+| text | Default: | {start: {line: 4560, column: 2}, end: {line: 4560, column: 10}} |  |
+| text | Example: | {start: {line: 4568, column: 2}, end: {line: 4568, column: 10}} |  |
+| text | Declared by: | {start: {line: 4574, column: 2}, end: {line: 4574, column: 14}} |  |
+| text | Whether to enable LaTeX toolchain (tectonic + TeX Live/latexmk). | {start: {line: 4583, column: 1}, end: {line: 4583, column: 66}} |  |
+| text | Type: | {start: {line: 4587, column: 2}, end: {line: 4587, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4586, column: 8}, end: {line: 4587, column: 8}} |  |
-| text | Default: | {start: {line: 4591, column: 2}, end: {line: 4591, column: 10}} |  |
-| text | Example: | {start: {line: 4599, column: 2}, end: {line: 4599, column: 10}} |  |
-| text | Declared by: | {start: {line: 4605, column: 2}, end: {line: 4605, column: 14}} |  |
+boolean | {start: {line: 4587, column: 8}, end: {line: 4588, column: 8}} |  |
+| text | Default: | {start: {line: 4592, column: 2}, end: {line: 4592, column: 10}} |  |
+| text | Example: | {start: {line: 4600, column: 2}, end: {line: 4600, column: 10}} |  |
+| text | Declared by: | {start: {line: 4606, column: 2}, end: {line: 4606, column: 14}} |  |
+| text | Whether to enable packages for work. | {start: {line: 4615, column: 1}, end: {line: 4615, column: 38}} |  |
+| text | Type: | {start: {line: 4619, column: 2}, end: {line: 4619, column: 7}} |  |
+| text | 
+boolean | {start: {line: 4619, column: 8}, end: {line: 4620, column: 8}} |  |
+| text | Default: | {start: {line: 4624, column: 2}, end: {line: 4624, column: 10}} |  |
+| text | Example: | {start: {line: 4632, column: 2}, end: {line: 4632, column: 10}} |  |
+| text | Declared by: | {start: {line: 4638, column: 2}, end: {line: 4638, column: 14}} |  |
 | text | Flake Parts Modules | {start: {line: 4, column: 3}, end: {line: 4, column: 22}} | {depth: 1, level: 1} |
 | text | home.<name>.config | {start: {line: 5, column: 4}, end: {line: 5, column: 25}} | {depth: 2, level: 2} |
 | code | { } | {start: {line: 19, column: 1}, end: {line: 21, column: 4}} | {lang: nix} |
@@ -1932,27 +1940,31 @@ boolean | {start: {line: 4586, column: 8}, end: {line: 4587, column: 8}} |  |
  | {start: {line: 4409, column: 1}, end: {line: 4412, column: 4}} | {lang: nix} |
 | link | /home/modules/options.nix | {start: {line: 4415, column: 4}, end: {line: 4415, column: 103}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/options.nix} |
 | text | User Modules for linca | {start: {line: 4418, column: 3}, end: {line: 4418, column: 25}} | {depth: 1, level: 1} |
-| text | linca.gpg.pk.enable | {start: {line: 4419, column: 4}, end: {line: 4419, column: 26}} | {depth: 2, level: 2} |
+| text | linca.agents.enable | {start: {line: 4419, column: 4}, end: {line: 4419, column: 25}} | {depth: 2, level: 2} |
 | code | false | {start: {line: 4433, column: 1}, end: {line: 4435, column: 4}} | {lang: nix} |
 | code | true | {start: {line: 4441, column: 1}, end: {line: 4443, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/gpg.nix | {start: {line: 4446, column: 4}, end: {line: 4446, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/gpg.nix} |
-| text | linca.play.enable | {start: {line: 4450, column: 4}, end: {line: 4450, column: 23}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4465, column: 1}, end: {line: 4467, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4473, column: 1}, end: {line: 4475, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/play.nix | {start: {line: 4478, column: 4}, end: {line: 4478, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/play.nix} |
-| text | linca.rclone.enable | {start: {line: 4482, column: 4}, end: {line: 4482, column: 25}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4497, column: 1}, end: {line: 4499, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4505, column: 1}, end: {line: 4507, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/rclone.nix | {start: {line: 4510, column: 4}, end: {line: 4510, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/rclone.nix} |
-| text | linca.sops.enable | {start: {line: 4514, column: 4}, end: {line: 4514, column: 23}} | {depth: 2, level: 2} |
-| code | true | {start: {line: 4529, column: 1}, end: {line: 4531, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4537, column: 1}, end: {line: 4539, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/sops.nix | {start: {line: 4542, column: 4}, end: {line: 4542, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/sops.nix} |
-| text | linca.tex.enable | {start: {line: 4546, column: 4}, end: {line: 4546, column: 22}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4561, column: 1}, end: {line: 4563, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4569, column: 1}, end: {line: 4571, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/tex.nix | {start: {line: 4574, column: 4}, end: {line: 4574, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/tex.nix} |
-| text | linca.work.enable | {start: {line: 4578, column: 4}, end: {line: 4578, column: 23}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4593, column: 1}, end: {line: 4595, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4601, column: 1}, end: {line: 4603, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/work.nix | {start: {line: 4606, column: 4}, end: {line: 4606, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/work.nix} |
+| link | /home/linca/modules/agents.nix | {start: {line: 4446, column: 4}, end: {line: 4446, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/agents.nix} |
+| text | linca.gpg.pk.enable | {start: {line: 4450, column: 4}, end: {line: 4450, column: 26}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4466, column: 1}, end: {line: 4468, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4474, column: 1}, end: {line: 4476, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/gpg.nix | {start: {line: 4479, column: 4}, end: {line: 4479, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/gpg.nix} |
+| text | linca.play.enable | {start: {line: 4483, column: 4}, end: {line: 4483, column: 23}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4498, column: 1}, end: {line: 4500, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4506, column: 1}, end: {line: 4508, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/play.nix | {start: {line: 4511, column: 4}, end: {line: 4511, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/play.nix} |
+| text | linca.rclone.enable | {start: {line: 4515, column: 4}, end: {line: 4515, column: 25}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4530, column: 1}, end: {line: 4532, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4538, column: 1}, end: {line: 4540, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/rclone.nix | {start: {line: 4543, column: 4}, end: {line: 4543, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/rclone.nix} |
+| text | linca.sops.enable | {start: {line: 4547, column: 4}, end: {line: 4547, column: 23}} | {depth: 2, level: 2} |
+| code | true | {start: {line: 4562, column: 1}, end: {line: 4564, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4570, column: 1}, end: {line: 4572, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/sops.nix | {start: {line: 4575, column: 4}, end: {line: 4575, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/sops.nix} |
+| text | linca.tex.enable | {start: {line: 4579, column: 4}, end: {line: 4579, column: 22}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4594, column: 1}, end: {line: 4596, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4602, column: 1}, end: {line: 4604, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/tex.nix | {start: {line: 4607, column: 4}, end: {line: 4607, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/tex.nix} |
+| text | linca.work.enable | {start: {line: 4611, column: 4}, end: {line: 4611, column: 23}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4626, column: 1}, end: {line: 4628, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4634, column: 1}, end: {line: 4636, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/work.nix | {start: {line: 4639, column: 4}, end: {line: 4639, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/work.nix} |
