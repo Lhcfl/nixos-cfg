@@ -25,6 +25,8 @@
       general = {
         xwayland = true;
         xwayland_native_resolution = true;
+        # tessera 尚未暴露该键，直接透传；让 xdg-activation 请求切到目标窗口。
+        focus_on_activate = true;
       };
     };
   };
