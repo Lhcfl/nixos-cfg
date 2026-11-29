@@ -1078,90 +1078,97 @@ list of string | {start: {line: 4213, column: 8}, end: {line: 4214, column: 15}}
 | text | Default: | {start: {line: 4218, column: 2}, end: {line: 4218, column: 10}} |  |
 | text | Declared by: | {start: {line: 4224, column: 2}, end: {line: 4224, column: 14}} |  |
 | text | default applications for these MIME:
-application/vnd.ms-powerpoint | {start: {line: 4233, column: 1}, end: {line: 4234, column: 31}} |  |
-| text | Type: | {start: {line: 4246, column: 2}, end: {line: 4246, column: 7}} |  |
+text/markdown | {start: {line: 4233, column: 1}, end: {line: 4234, column: 14}} |  |
+| text | Type: | {start: {line: 4240, column: 2}, end: {line: 4240, column: 7}} |  |
 | text | 
-list of string | {start: {line: 4246, column: 8}, end: {line: 4247, column: 15}} |  |
-| text | Default: | {start: {line: 4251, column: 2}, end: {line: 4251, column: 10}} |  |
-| text | Declared by: | {start: {line: 4257, column: 2}, end: {line: 4257, column: 14}} |  |
+list of string | {start: {line: 4240, column: 8}, end: {line: 4241, column: 15}} |  |
+| text | Default: | {start: {line: 4245, column: 2}, end: {line: 4245, column: 10}} |  |
+| text | Declared by: | {start: {line: 4251, column: 2}, end: {line: 4251, column: 14}} |  |
 | text | default applications for these MIME:
-video/x-ogm+ogg | {start: {line: 4266, column: 1}, end: {line: 4267, column: 16}} |  |
-| text | Type: | {start: {line: 4314, column: 2}, end: {line: 4314, column: 7}} |  |
+application/vnd.ms-powerpoint | {start: {line: 4260, column: 1}, end: {line: 4261, column: 31}} |  |
+| text | Type: | {start: {line: 4273, column: 2}, end: {line: 4273, column: 7}} |  |
 | text | 
-list of string | {start: {line: 4314, column: 8}, end: {line: 4315, column: 15}} |  |
-| text | Default: | {start: {line: 4319, column: 2}, end: {line: 4319, column: 10}} |  |
-| text | Declared by: | {start: {line: 4325, column: 2}, end: {line: 4325, column: 14}} |  |
+list of string | {start: {line: 4273, column: 8}, end: {line: 4274, column: 15}} |  |
+| text | Default: | {start: {line: 4278, column: 2}, end: {line: 4278, column: 10}} |  |
+| text | Declared by: | {start: {line: 4284, column: 2}, end: {line: 4284, column: 14}} |  |
 | text | default applications for these MIME:
-x-scheme-handler/http | {start: {line: 4334, column: 1}, end: {line: 4335, column: 22}} |  |
-| text | Type: | {start: {line: 4348, column: 2}, end: {line: 4348, column: 7}} |  |
+video/x-ogm+ogg | {start: {line: 4293, column: 1}, end: {line: 4294, column: 16}} |  |
+| text | Type: | {start: {line: 4341, column: 2}, end: {line: 4341, column: 7}} |  |
 | text | 
-list of string | {start: {line: 4348, column: 8}, end: {line: 4349, column: 15}} |  |
-| text | Default: | {start: {line: 4353, column: 2}, end: {line: 4353, column: 10}} |  |
-| text | Declared by: | {start: {line: 4359, column: 2}, end: {line: 4359, column: 14}} |  |
+list of string | {start: {line: 4341, column: 8}, end: {line: 4342, column: 15}} |  |
+| text | Default: | {start: {line: 4346, column: 2}, end: {line: 4346, column: 10}} |  |
+| text | Declared by: | {start: {line: 4352, column: 2}, end: {line: 4352, column: 14}} |  |
 | text | default applications for these MIME:
-application/msword | {start: {line: 4368, column: 1}, end: {line: 4369, column: 19}} |  |
-| text | Type: | {start: {line: 4378, column: 2}, end: {line: 4378, column: 7}} |  |
+x-scheme-handler/http | {start: {line: 4361, column: 1}, end: {line: 4362, column: 22}} |  |
+| text | Type: | {start: {line: 4375, column: 2}, end: {line: 4375, column: 7}} |  |
 | text | 
-list of string | {start: {line: 4378, column: 8}, end: {line: 4379, column: 15}} |  |
-| text | Default: | {start: {line: 4383, column: 2}, end: {line: 4383, column: 10}} |  |
-| text | Declared by: | {start: {line: 4389, column: 2}, end: {line: 4389, column: 14}} |  |
-| text | 整个配置文件夹被安装在哪里 | {start: {line: 4398, column: 1}, end: {line: 4398, column: 40}} |  |
-| text | Type: | {start: {line: 4402, column: 2}, end: {line: 4402, column: 7}} |  |
+list of string | {start: {line: 4375, column: 8}, end: {line: 4376, column: 15}} |  |
+| text | Default: | {start: {line: 4380, column: 2}, end: {line: 4380, column: 10}} |  |
+| text | Declared by: | {start: {line: 4386, column: 2}, end: {line: 4386, column: 14}} |  |
+| text | default applications for these MIME:
+application/msword | {start: {line: 4395, column: 1}, end: {line: 4396, column: 19}} |  |
+| text | Type: | {start: {line: 4405, column: 2}, end: {line: 4405, column: 7}} |  |
 | text | 
-string | {start: {line: 4402, column: 8}, end: {line: 4403, column: 7}} |  |
-| text | Default: | {start: {line: 4407, column: 2}, end: {line: 4407, column: 10}} |  |
-| text | Declared by: | {start: {line: 4414, column: 2}, end: {line: 4414, column: 14}} |  |
+list of string | {start: {line: 4405, column: 8}, end: {line: 4406, column: 15}} |  |
+| text | Default: | {start: {line: 4410, column: 2}, end: {line: 4410, column: 10}} |  |
+| text | Declared by: | {start: {line: 4416, column: 2}, end: {line: 4416, column: 14}} |  |
+| text | 整个配置文件夹被安装在哪里 | {start: {line: 4425, column: 1}, end: {line: 4425, column: 40}} |  |
+| text | Type: | {start: {line: 4429, column: 2}, end: {line: 4429, column: 7}} |  |
+| text | 
+string | {start: {line: 4429, column: 8}, end: {line: 4430, column: 7}} |  |
+| text | Default: | {start: {line: 4434, column: 2}, end: {line: 4434, column: 10}} |  |
+| text | Declared by: | {start: {line: 4441, column: 2}, end: {line: 4441, column: 14}} |  |
 | text | Whether to enable many agents
-. | {start: {line: 4421, column: 1}, end: {line: 4422, column: 3}} |  |
-| text | Type: | {start: {line: 4426, column: 2}, end: {line: 4426, column: 7}} |  |
+. | {start: {line: 4448, column: 1}, end: {line: 4449, column: 3}} |  |
+| text | Type: | {start: {line: 4453, column: 2}, end: {line: 4453, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4426, column: 8}, end: {line: 4427, column: 8}} |  |
-| text | Default: | {start: {line: 4431, column: 2}, end: {line: 4431, column: 10}} |  |
-| text | Example: | {start: {line: 4439, column: 2}, end: {line: 4439, column: 10}} |  |
-| text | Declared by: | {start: {line: 4445, column: 2}, end: {line: 4445, column: 14}} |  |
+boolean | {start: {line: 4453, column: 8}, end: {line: 4454, column: 8}} |  |
+| text | Default: | {start: {line: 4458, column: 2}, end: {line: 4458, column: 10}} |  |
+| text | Example: | {start: {line: 4466, column: 2}, end: {line: 4466, column: 10}} |  |
+| text | Declared by: | {start: {line: 4472, column: 2}, end: {line: 4472, column: 14}} |  |
 | text | Whether to enable 当这台机器上有自己 …/trust/linca.pk.asc 对应的私钥的时候启用
-. | {start: {line: 4454, column: 1}, end: {line: 4455, column: 3}} |  |
-| text | Type: | {start: {line: 4459, column: 2}, end: {line: 4459, column: 7}} |  |
+. | {start: {line: 4481, column: 1}, end: {line: 4482, column: 3}} |  |
+| text | Type: | {start: {line: 4486, column: 2}, end: {line: 4486, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4459, column: 8}, end: {line: 4460, column: 8}} |  |
-| text | Default: | {start: {line: 4464, column: 2}, end: {line: 4464, column: 10}} |  |
-| text | Example: | {start: {line: 4472, column: 2}, end: {line: 4472, column: 10}} |  |
-| text | Declared by: | {start: {line: 4478, column: 2}, end: {line: 4478, column: 14}} |  |
-| text | Whether to enable packages for play. | {start: {line: 4487, column: 1}, end: {line: 4487, column: 38}} |  |
-| text | Type: | {start: {line: 4491, column: 2}, end: {line: 4491, column: 7}} |  |
+boolean | {start: {line: 4486, column: 8}, end: {line: 4487, column: 8}} |  |
+| text | Default: | {start: {line: 4491, column: 2}, end: {line: 4491, column: 10}} |  |
+| text | Example: | {start: {line: 4499, column: 2}, end: {line: 4499, column: 10}} |  |
+| text | Declared by: | {start: {line: 4505, column: 2}, end: {line: 4505, column: 14}} |  |
+| text | Whether to enable packages for play. | {start: {line: 4514, column: 1}, end: {line: 4514, column: 38}} |  |
+| text | Type: | {start: {line: 4518, column: 2}, end: {line: 4518, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4491, column: 8}, end: {line: 4492, column: 8}} |  |
-| text | Default: | {start: {line: 4496, column: 2}, end: {line: 4496, column: 10}} |  |
-| text | Example: | {start: {line: 4504, column: 2}, end: {line: 4504, column: 10}} |  |
-| text | Declared by: | {start: {line: 4510, column: 2}, end: {line: 4510, column: 14}} |  |
-| text | Whether to enable connect to my personal webdav and etc. | {start: {line: 4519, column: 1}, end: {line: 4519, column: 58}} |  |
-| text | Type: | {start: {line: 4523, column: 2}, end: {line: 4523, column: 7}} |  |
+boolean | {start: {line: 4518, column: 8}, end: {line: 4519, column: 8}} |  |
+| text | Default: | {start: {line: 4523, column: 2}, end: {line: 4523, column: 10}} |  |
+| text | Example: | {start: {line: 4531, column: 2}, end: {line: 4531, column: 10}} |  |
+| text | Declared by: | {start: {line: 4537, column: 2}, end: {line: 4537, column: 14}} |  |
+| text | Whether to enable connect to my personal webdav and etc. | {start: {line: 4546, column: 1}, end: {line: 4546, column: 58}} |  |
+| text | Type: | {start: {line: 4550, column: 2}, end: {line: 4550, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4523, column: 8}, end: {line: 4524, column: 8}} |  |
-| text | Default: | {start: {line: 4528, column: 2}, end: {line: 4528, column: 10}} |  |
-| text | Example: | {start: {line: 4536, column: 2}, end: {line: 4536, column: 10}} |  |
-| text | Declared by: | {start: {line: 4542, column: 2}, end: {line: 4542, column: 14}} |  |
-| text | Whether to enable SOPS configs. | {start: {line: 4551, column: 1}, end: {line: 4551, column: 33}} |  |
-| text | Type: | {start: {line: 4555, column: 2}, end: {line: 4555, column: 7}} |  |
+boolean | {start: {line: 4550, column: 8}, end: {line: 4551, column: 8}} |  |
+| text | Default: | {start: {line: 4555, column: 2}, end: {line: 4555, column: 10}} |  |
+| text | Example: | {start: {line: 4563, column: 2}, end: {line: 4563, column: 10}} |  |
+| text | Declared by: | {start: {line: 4569, column: 2}, end: {line: 4569, column: 14}} |  |
+| text | Whether to enable SOPS configs. | {start: {line: 4578, column: 1}, end: {line: 4578, column: 33}} |  |
+| text | Type: | {start: {line: 4582, column: 2}, end: {line: 4582, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4555, column: 8}, end: {line: 4556, column: 8}} |  |
-| text | Default: | {start: {line: 4560, column: 2}, end: {line: 4560, column: 10}} |  |
-| text | Example: | {start: {line: 4568, column: 2}, end: {line: 4568, column: 10}} |  |
-| text | Declared by: | {start: {line: 4574, column: 2}, end: {line: 4574, column: 14}} |  |
-| text | Whether to enable LaTeX toolchain (tectonic + TeX Live/latexmk). | {start: {line: 4583, column: 1}, end: {line: 4583, column: 66}} |  |
-| text | Type: | {start: {line: 4587, column: 2}, end: {line: 4587, column: 7}} |  |
+boolean | {start: {line: 4582, column: 8}, end: {line: 4583, column: 8}} |  |
+| text | Default: | {start: {line: 4587, column: 2}, end: {line: 4587, column: 10}} |  |
+| text | Example: | {start: {line: 4595, column: 2}, end: {line: 4595, column: 10}} |  |
+| text | Declared by: | {start: {line: 4601, column: 2}, end: {line: 4601, column: 14}} |  |
+| text | Whether to enable LaTeX toolchain (tectonic + TeX Live/latexmk). | {start: {line: 4610, column: 1}, end: {line: 4610, column: 66}} |  |
+| text | Type: | {start: {line: 4614, column: 2}, end: {line: 4614, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4587, column: 8}, end: {line: 4588, column: 8}} |  |
-| text | Default: | {start: {line: 4592, column: 2}, end: {line: 4592, column: 10}} |  |
-| text | Example: | {start: {line: 4600, column: 2}, end: {line: 4600, column: 10}} |  |
-| text | Declared by: | {start: {line: 4606, column: 2}, end: {line: 4606, column: 14}} |  |
-| text | Whether to enable packages for work. | {start: {line: 4615, column: 1}, end: {line: 4615, column: 38}} |  |
-| text | Type: | {start: {line: 4619, column: 2}, end: {line: 4619, column: 7}} |  |
+boolean | {start: {line: 4614, column: 8}, end: {line: 4615, column: 8}} |  |
+| text | Default: | {start: {line: 4619, column: 2}, end: {line: 4619, column: 10}} |  |
+| text | Example: | {start: {line: 4627, column: 2}, end: {line: 4627, column: 10}} |  |
+| text | Declared by: | {start: {line: 4633, column: 2}, end: {line: 4633, column: 14}} |  |
+| text | Whether to enable packages for work. | {start: {line: 4642, column: 1}, end: {line: 4642, column: 38}} |  |
+| text | Type: | {start: {line: 4646, column: 2}, end: {line: 4646, column: 7}} |  |
 | text | 
-boolean | {start: {line: 4619, column: 8}, end: {line: 4620, column: 8}} |  |
-| text | Default: | {start: {line: 4624, column: 2}, end: {line: 4624, column: 10}} |  |
-| text | Example: | {start: {line: 4632, column: 2}, end: {line: 4632, column: 10}} |  |
-| text | Declared by: | {start: {line: 4638, column: 2}, end: {line: 4638, column: 14}} |  |
+boolean | {start: {line: 4646, column: 8}, end: {line: 4647, column: 8}} |  |
+| text | Default: | {start: {line: 4651, column: 2}, end: {line: 4651, column: 10}} |  |
+| text | Example: | {start: {line: 4659, column: 2}, end: {line: 4659, column: 10}} |  |
+| text | Declared by: | {start: {line: 4665, column: 2}, end: {line: 4665, column: 14}} |  |
 | text | Flake Parts Modules | {start: {line: 4, column: 3}, end: {line: 4, column: 22}} | {depth: 1, level: 1} |
 | text | home.<name>.config | {start: {line: 5, column: 4}, end: {line: 5, column: 25}} | {depth: 2, level: 2} |
 | code | { } | {start: {line: 19, column: 1}, end: {line: 21, column: 4}} | {lang: nix} |
@@ -1862,109 +1869,113 @@ boolean | {start: {line: 4619, column: 8}, end: {line: 4620, column: 8}} |  |
 | text | funkcia.hm.xdg.mime.defaultApplications.mailFormats | {start: {line: 4204, column: 4}, end: {line: 4204, column: 60}} | {depth: 2, level: 2} |
 | code | [ ] | {start: {line: 4220, column: 1}, end: {line: 4222, column: 4}} | {lang: nix} |
 | link | /home/modules/mime/defaultApplications.nix | {start: {line: 4225, column: 4}, end: {line: 4225, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
-| text | funkcia.hm.xdg.mime.defaultApplications.pptFormats | {start: {line: 4229, column: 4}, end: {line: 4229, column: 59}} | {depth: 2, level: 2} |
-| text | application/vnd.openxmlformats-officedocument.presentationml.presentation | {start: {line: 4236, column: 4}, end: {line: 4236, column: 80}} | {level: 0, ordered: false} |
-| text | application/vnd.openxmlformats-officedocument.presentationml.template | {start: {line: 4237, column: 4}, end: {line: 4237, column: 76}} | {level: 0, ordered: false} |
-| text | application/vnd.openxmlformats-officedocument.presentationml.slideshow | {start: {line: 4238, column: 4}, end: {line: 4238, column: 77}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-powerpoint.addin.macroEnabled.12 | {start: {line: 4239, column: 4}, end: {line: 4239, column: 59}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-powerpoint.presentation.macroEnabled.12 | {start: {line: 4240, column: 4}, end: {line: 4240, column: 66}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-powerpoint.template.macroEnabled.12 | {start: {line: 4241, column: 4}, end: {line: 4241, column: 62}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-powerpoint.slideshow.macroEnabled.12 | {start: {line: 4242, column: 4}, end: {line: 4242, column: 63}} | {level: 0, ordered: false} |
-| code | [ ] | {start: {line: 4253, column: 1}, end: {line: 4255, column: 4}} | {lang: nix} |
-| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4258, column: 4}, end: {line: 4258, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
-| text | funkcia.hm.xdg.mime.defaultApplications.videoFormats | {start: {line: 4262, column: 4}, end: {line: 4262, column: 61}} | {depth: 2, level: 2} |
-| text | video/ogg | {start: {line: 4269, column: 4}, end: {line: 4269, column: 13}} | {level: 0, ordered: false} |
-| text | video/x-ogm | {start: {line: 4270, column: 4}, end: {line: 4270, column: 15}} | {level: 0, ordered: false} |
-| text | video/x-theora+ogg | {start: {line: 4271, column: 4}, end: {line: 4271, column: 22}} | {level: 0, ordered: false} |
-| text | video/x-theora | {start: {line: 4272, column: 4}, end: {line: 4272, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-ms-asf | {start: {line: 4273, column: 4}, end: {line: 4273, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-ms-asf-plugin | {start: {line: 4274, column: 4}, end: {line: 4274, column: 25}} | {level: 0, ordered: false} |
-| text | video/x-ms-asx | {start: {line: 4275, column: 4}, end: {line: 4275, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-ms-wm | {start: {line: 4276, column: 4}, end: {line: 4276, column: 17}} | {level: 0, ordered: false} |
-| text | video/x-ms-wmv | {start: {line: 4277, column: 4}, end: {line: 4277, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-ms-wmx | {start: {line: 4278, column: 4}, end: {line: 4278, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-ms-wvx | {start: {line: 4279, column: 4}, end: {line: 4279, column: 18}} | {level: 0, ordered: false} |
-| text | video/x-msvideo | {start: {line: 4280, column: 4}, end: {line: 4280, column: 19}} | {level: 0, ordered: false} |
-| text | video/divx | {start: {line: 4281, column: 4}, end: {line: 4281, column: 14}} | {level: 0, ordered: false} |
-| text | video/msvideo | {start: {line: 4282, column: 4}, end: {line: 4282, column: 17}} | {level: 0, ordered: false} |
-| text | video/vnd.divx | {start: {line: 4283, column: 4}, end: {line: 4283, column: 19}} | {level: 0, ordered: false} |
-| text | video/avi | {start: {line: 4284, column: 4}, end: {line: 4284, column: 13}} | {level: 0, ordered: false} |
-| text | video/x-avi | {start: {line: 4285, column: 4}, end: {line: 4285, column: 15}} | {level: 0, ordered: false} |
-| text | video/vnd.rn-realvideo | {start: {line: 4286, column: 4}, end: {line: 4286, column: 27}} | {level: 0, ordered: false} |
-| text | video/mp2t | {start: {line: 4287, column: 4}, end: {line: 4287, column: 14}} | {level: 0, ordered: false} |
-| text | video/mpeg | {start: {line: 4288, column: 4}, end: {line: 4288, column: 14}} | {level: 0, ordered: false} |
-| text | video/mpeg-system | {start: {line: 4289, column: 4}, end: {line: 4289, column: 21}} | {level: 0, ordered: false} |
-| text | video/x-mpeg | {start: {line: 4290, column: 4}, end: {line: 4290, column: 16}} | {level: 0, ordered: false} |
-| text | video/x-mpeg2 | {start: {line: 4291, column: 4}, end: {line: 4291, column: 17}} | {level: 0, ordered: false} |
-| text | video/x-mpeg-system | {start: {line: 4292, column: 4}, end: {line: 4292, column: 23}} | {level: 0, ordered: false} |
-| text | video/mp4 | {start: {line: 4293, column: 4}, end: {line: 4293, column: 13}} | {level: 0, ordered: false} |
-| text | video/mp4v-es | {start: {line: 4294, column: 4}, end: {line: 4294, column: 17}} | {level: 0, ordered: false} |
-| text | video/x-m4v | {start: {line: 4295, column: 4}, end: {line: 4295, column: 15}} | {level: 0, ordered: false} |
-| text | video/quicktime | {start: {line: 4296, column: 4}, end: {line: 4296, column: 19}} | {level: 0, ordered: false} |
-| text | video/x-matroska | {start: {line: 4297, column: 4}, end: {line: 4297, column: 20}} | {level: 0, ordered: false} |
-| text | video/webm | {start: {line: 4298, column: 4}, end: {line: 4298, column: 14}} | {level: 0, ordered: false} |
-| text | video/3gp | {start: {line: 4299, column: 4}, end: {line: 4299, column: 13}} | {level: 0, ordered: false} |
-| text | video/3gpp | {start: {line: 4300, column: 4}, end: {line: 4300, column: 14}} | {level: 0, ordered: false} |
-| text | video/3gpp2 | {start: {line: 4301, column: 4}, end: {line: 4301, column: 15}} | {level: 0, ordered: false} |
-| text | video/vnd.mpegurl | {start: {line: 4302, column: 4}, end: {line: 4302, column: 22}} | {level: 0, ordered: false} |
-| text | video/dv | {start: {line: 4303, column: 4}, end: {line: 4303, column: 12}} | {level: 0, ordered: false} |
-| text | video/x-anim | {start: {line: 4304, column: 4}, end: {line: 4304, column: 16}} | {level: 0, ordered: false} |
-| text | video/x-nsv | {start: {line: 4305, column: 4}, end: {line: 4305, column: 15}} | {level: 0, ordered: false} |
-| text | video/fli | {start: {line: 4306, column: 4}, end: {line: 4306, column: 13}} | {level: 0, ordered: false} |
-| text | video/flv | {start: {line: 4307, column: 4}, end: {line: 4307, column: 13}} | {level: 0, ordered: false} |
-| text | video/x-flc | {start: {line: 4308, column: 4}, end: {line: 4308, column: 15}} | {level: 0, ordered: false} |
-| text | video/x-fli | {start: {line: 4309, column: 4}, end: {line: 4309, column: 15}} | {level: 0, ordered: false} |
-| text | video/x-flv | {start: {line: 4310, column: 4}, end: {line: 4310, column: 15}} | {level: 0, ordered: false} |
-| code | [ ] | {start: {line: 4321, column: 1}, end: {line: 4323, column: 4}} | {lang: nix} |
-| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4326, column: 4}, end: {line: 4326, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
-| text | funkcia.hm.xdg.mime.defaultApplications.webFormats | {start: {line: 4330, column: 4}, end: {line: 4330, column: 59}} | {depth: 2, level: 2} |
-| text | x-scheme-handler/https | {start: {line: 4337, column: 4}, end: {line: 4337, column: 26}} | {level: 0, ordered: false} |
-| text | text/html | {start: {line: 4338, column: 4}, end: {line: 4338, column: 13}} | {level: 0, ordered: false} |
-| text | application/xhtml+xml | {start: {line: 4339, column: 4}, end: {line: 4339, column: 25}} | {level: 0, ordered: false} |
-| text | application/x-extension-htm | {start: {line: 4340, column: 4}, end: {line: 4340, column: 31}} | {level: 0, ordered: false} |
-| text | application/x-extension-html | {start: {line: 4341, column: 4}, end: {line: 4341, column: 32}} | {level: 0, ordered: false} |
-| text | application/x-extension-shtml | {start: {line: 4342, column: 4}, end: {line: 4342, column: 33}} | {level: 0, ordered: false} |
-| text | application/x-extension-xhtml | {start: {line: 4343, column: 4}, end: {line: 4343, column: 33}} | {level: 0, ordered: false} |
-| text | application/x-extension-xht | {start: {line: 4344, column: 4}, end: {line: 4344, column: 31}} | {level: 0, ordered: false} |
-| code | [ ] | {start: {line: 4355, column: 1}, end: {line: 4357, column: 4}} | {lang: nix} |
-| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4360, column: 4}, end: {line: 4360, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
-| text | funkcia.hm.xdg.mime.defaultApplications.wordFormats | {start: {line: 4364, column: 4}, end: {line: 4364, column: 60}} | {depth: 2, level: 2} |
-| text | application/vnd.openxmlformats-officedocument.wordprocessingml.document | {start: {line: 4371, column: 4}, end: {line: 4371, column: 78}} | {level: 0, ordered: false} |
-| text | application/vnd.openxmlformats-officedocument.wordprocessingml.template | {start: {line: 4372, column: 4}, end: {line: 4372, column: 78}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-word.document.macroEnabled.12 | {start: {line: 4373, column: 4}, end: {line: 4373, column: 56}} | {level: 0, ordered: false} |
-| text | application/vnd.ms-word.template.macroEnabled.12 | {start: {line: 4374, column: 4}, end: {line: 4374, column: 56}} | {level: 0, ordered: false} |
-| code | [ ] | {start: {line: 4385, column: 1}, end: {line: 4387, column: 4}} | {lang: nix} |
-| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4390, column: 4}, end: {line: 4390, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
-| text | funkcia.install-dir | {start: {line: 4394, column: 4}, end: {line: 4394, column: 24}} | {depth: 2, level: 2} |
+| text | funkcia.hm.xdg.mime.defaultApplications.markdownFormats | {start: {line: 4229, column: 4}, end: {line: 4229, column: 64}} | {depth: 2, level: 2} |
+| text | text/x-markdown | {start: {line: 4236, column: 4}, end: {line: 4236, column: 19}} | {level: 0, ordered: false} |
+| code | [ ] | {start: {line: 4247, column: 1}, end: {line: 4249, column: 4}} | {lang: nix} |
+| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4252, column: 4}, end: {line: 4252, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
+| text | funkcia.hm.xdg.mime.defaultApplications.pptFormats | {start: {line: 4256, column: 4}, end: {line: 4256, column: 59}} | {depth: 2, level: 2} |
+| text | application/vnd.openxmlformats-officedocument.presentationml.presentation | {start: {line: 4263, column: 4}, end: {line: 4263, column: 80}} | {level: 0, ordered: false} |
+| text | application/vnd.openxmlformats-officedocument.presentationml.template | {start: {line: 4264, column: 4}, end: {line: 4264, column: 76}} | {level: 0, ordered: false} |
+| text | application/vnd.openxmlformats-officedocument.presentationml.slideshow | {start: {line: 4265, column: 4}, end: {line: 4265, column: 77}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-powerpoint.addin.macroEnabled.12 | {start: {line: 4266, column: 4}, end: {line: 4266, column: 59}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-powerpoint.presentation.macroEnabled.12 | {start: {line: 4267, column: 4}, end: {line: 4267, column: 66}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-powerpoint.template.macroEnabled.12 | {start: {line: 4268, column: 4}, end: {line: 4268, column: 62}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-powerpoint.slideshow.macroEnabled.12 | {start: {line: 4269, column: 4}, end: {line: 4269, column: 63}} | {level: 0, ordered: false} |
+| code | [ ] | {start: {line: 4280, column: 1}, end: {line: 4282, column: 4}} | {lang: nix} |
+| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4285, column: 4}, end: {line: 4285, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
+| text | funkcia.hm.xdg.mime.defaultApplications.videoFormats | {start: {line: 4289, column: 4}, end: {line: 4289, column: 61}} | {depth: 2, level: 2} |
+| text | video/ogg | {start: {line: 4296, column: 4}, end: {line: 4296, column: 13}} | {level: 0, ordered: false} |
+| text | video/x-ogm | {start: {line: 4297, column: 4}, end: {line: 4297, column: 15}} | {level: 0, ordered: false} |
+| text | video/x-theora+ogg | {start: {line: 4298, column: 4}, end: {line: 4298, column: 22}} | {level: 0, ordered: false} |
+| text | video/x-theora | {start: {line: 4299, column: 4}, end: {line: 4299, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-ms-asf | {start: {line: 4300, column: 4}, end: {line: 4300, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-ms-asf-plugin | {start: {line: 4301, column: 4}, end: {line: 4301, column: 25}} | {level: 0, ordered: false} |
+| text | video/x-ms-asx | {start: {line: 4302, column: 4}, end: {line: 4302, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-ms-wm | {start: {line: 4303, column: 4}, end: {line: 4303, column: 17}} | {level: 0, ordered: false} |
+| text | video/x-ms-wmv | {start: {line: 4304, column: 4}, end: {line: 4304, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-ms-wmx | {start: {line: 4305, column: 4}, end: {line: 4305, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-ms-wvx | {start: {line: 4306, column: 4}, end: {line: 4306, column: 18}} | {level: 0, ordered: false} |
+| text | video/x-msvideo | {start: {line: 4307, column: 4}, end: {line: 4307, column: 19}} | {level: 0, ordered: false} |
+| text | video/divx | {start: {line: 4308, column: 4}, end: {line: 4308, column: 14}} | {level: 0, ordered: false} |
+| text | video/msvideo | {start: {line: 4309, column: 4}, end: {line: 4309, column: 17}} | {level: 0, ordered: false} |
+| text | video/vnd.divx | {start: {line: 4310, column: 4}, end: {line: 4310, column: 19}} | {level: 0, ordered: false} |
+| text | video/avi | {start: {line: 4311, column: 4}, end: {line: 4311, column: 13}} | {level: 0, ordered: false} |
+| text | video/x-avi | {start: {line: 4312, column: 4}, end: {line: 4312, column: 15}} | {level: 0, ordered: false} |
+| text | video/vnd.rn-realvideo | {start: {line: 4313, column: 4}, end: {line: 4313, column: 27}} | {level: 0, ordered: false} |
+| text | video/mp2t | {start: {line: 4314, column: 4}, end: {line: 4314, column: 14}} | {level: 0, ordered: false} |
+| text | video/mpeg | {start: {line: 4315, column: 4}, end: {line: 4315, column: 14}} | {level: 0, ordered: false} |
+| text | video/mpeg-system | {start: {line: 4316, column: 4}, end: {line: 4316, column: 21}} | {level: 0, ordered: false} |
+| text | video/x-mpeg | {start: {line: 4317, column: 4}, end: {line: 4317, column: 16}} | {level: 0, ordered: false} |
+| text | video/x-mpeg2 | {start: {line: 4318, column: 4}, end: {line: 4318, column: 17}} | {level: 0, ordered: false} |
+| text | video/x-mpeg-system | {start: {line: 4319, column: 4}, end: {line: 4319, column: 23}} | {level: 0, ordered: false} |
+| text | video/mp4 | {start: {line: 4320, column: 4}, end: {line: 4320, column: 13}} | {level: 0, ordered: false} |
+| text | video/mp4v-es | {start: {line: 4321, column: 4}, end: {line: 4321, column: 17}} | {level: 0, ordered: false} |
+| text | video/x-m4v | {start: {line: 4322, column: 4}, end: {line: 4322, column: 15}} | {level: 0, ordered: false} |
+| text | video/quicktime | {start: {line: 4323, column: 4}, end: {line: 4323, column: 19}} | {level: 0, ordered: false} |
+| text | video/x-matroska | {start: {line: 4324, column: 4}, end: {line: 4324, column: 20}} | {level: 0, ordered: false} |
+| text | video/webm | {start: {line: 4325, column: 4}, end: {line: 4325, column: 14}} | {level: 0, ordered: false} |
+| text | video/3gp | {start: {line: 4326, column: 4}, end: {line: 4326, column: 13}} | {level: 0, ordered: false} |
+| text | video/3gpp | {start: {line: 4327, column: 4}, end: {line: 4327, column: 14}} | {level: 0, ordered: false} |
+| text | video/3gpp2 | {start: {line: 4328, column: 4}, end: {line: 4328, column: 15}} | {level: 0, ordered: false} |
+| text | video/vnd.mpegurl | {start: {line: 4329, column: 4}, end: {line: 4329, column: 22}} | {level: 0, ordered: false} |
+| text | video/dv | {start: {line: 4330, column: 4}, end: {line: 4330, column: 12}} | {level: 0, ordered: false} |
+| text | video/x-anim | {start: {line: 4331, column: 4}, end: {line: 4331, column: 16}} | {level: 0, ordered: false} |
+| text | video/x-nsv | {start: {line: 4332, column: 4}, end: {line: 4332, column: 15}} | {level: 0, ordered: false} |
+| text | video/fli | {start: {line: 4333, column: 4}, end: {line: 4333, column: 13}} | {level: 0, ordered: false} |
+| text | video/flv | {start: {line: 4334, column: 4}, end: {line: 4334, column: 13}} | {level: 0, ordered: false} |
+| text | video/x-flc | {start: {line: 4335, column: 4}, end: {line: 4335, column: 15}} | {level: 0, ordered: false} |
+| text | video/x-fli | {start: {line: 4336, column: 4}, end: {line: 4336, column: 15}} | {level: 0, ordered: false} |
+| text | video/x-flv | {start: {line: 4337, column: 4}, end: {line: 4337, column: 15}} | {level: 0, ordered: false} |
+| code | [ ] | {start: {line: 4348, column: 1}, end: {line: 4350, column: 4}} | {lang: nix} |
+| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4353, column: 4}, end: {line: 4353, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
+| text | funkcia.hm.xdg.mime.defaultApplications.webFormats | {start: {line: 4357, column: 4}, end: {line: 4357, column: 59}} | {depth: 2, level: 2} |
+| text | x-scheme-handler/https | {start: {line: 4364, column: 4}, end: {line: 4364, column: 26}} | {level: 0, ordered: false} |
+| text | text/html | {start: {line: 4365, column: 4}, end: {line: 4365, column: 13}} | {level: 0, ordered: false} |
+| text | application/xhtml+xml | {start: {line: 4366, column: 4}, end: {line: 4366, column: 25}} | {level: 0, ordered: false} |
+| text | application/x-extension-htm | {start: {line: 4367, column: 4}, end: {line: 4367, column: 31}} | {level: 0, ordered: false} |
+| text | application/x-extension-html | {start: {line: 4368, column: 4}, end: {line: 4368, column: 32}} | {level: 0, ordered: false} |
+| text | application/x-extension-shtml | {start: {line: 4369, column: 4}, end: {line: 4369, column: 33}} | {level: 0, ordered: false} |
+| text | application/x-extension-xhtml | {start: {line: 4370, column: 4}, end: {line: 4370, column: 33}} | {level: 0, ordered: false} |
+| text | application/x-extension-xht | {start: {line: 4371, column: 4}, end: {line: 4371, column: 31}} | {level: 0, ordered: false} |
+| code | [ ] | {start: {line: 4382, column: 1}, end: {line: 4384, column: 4}} | {lang: nix} |
+| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4387, column: 4}, end: {line: 4387, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
+| text | funkcia.hm.xdg.mime.defaultApplications.wordFormats | {start: {line: 4391, column: 4}, end: {line: 4391, column: 60}} | {depth: 2, level: 2} |
+| text | application/vnd.openxmlformats-officedocument.wordprocessingml.document | {start: {line: 4398, column: 4}, end: {line: 4398, column: 78}} | {level: 0, ordered: false} |
+| text | application/vnd.openxmlformats-officedocument.wordprocessingml.template | {start: {line: 4399, column: 4}, end: {line: 4399, column: 78}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-word.document.macroEnabled.12 | {start: {line: 4400, column: 4}, end: {line: 4400, column: 56}} | {level: 0, ordered: false} |
+| text | application/vnd.ms-word.template.macroEnabled.12 | {start: {line: 4401, column: 4}, end: {line: 4401, column: 56}} | {level: 0, ordered: false} |
+| code | [ ] | {start: {line: 4412, column: 1}, end: {line: 4414, column: 4}} | {lang: nix} |
+| link | /home/modules/mime/defaultApplications.nix | {start: {line: 4417, column: 4}, end: {line: 4417, column: 137}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix} |
+| text | funkcia.install-dir | {start: {line: 4421, column: 4}, end: {line: 4421, column: 24}} | {depth: 2, level: 2} |
 | code | toString (osConfig.funkcia.install-dir or (funkcia-utils.projectPath ./.))
- | {start: {line: 4409, column: 1}, end: {line: 4412, column: 4}} | {lang: nix} |
-| link | /home/modules/options.nix | {start: {line: 4415, column: 4}, end: {line: 4415, column: 103}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/options.nix} |
-| text | User Modules for linca | {start: {line: 4418, column: 3}, end: {line: 4418, column: 25}} | {depth: 1, level: 1} |
-| text | linca.agents.enable | {start: {line: 4419, column: 4}, end: {line: 4419, column: 25}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4433, column: 1}, end: {line: 4435, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4441, column: 1}, end: {line: 4443, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/agents.nix | {start: {line: 4446, column: 4}, end: {line: 4446, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/agents.nix} |
-| text | linca.gpg.pk.enable | {start: {line: 4450, column: 4}, end: {line: 4450, column: 26}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4466, column: 1}, end: {line: 4468, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4474, column: 1}, end: {line: 4476, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/gpg.nix | {start: {line: 4479, column: 4}, end: {line: 4479, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/gpg.nix} |
-| text | linca.play.enable | {start: {line: 4483, column: 4}, end: {line: 4483, column: 23}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4498, column: 1}, end: {line: 4500, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4506, column: 1}, end: {line: 4508, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/play.nix | {start: {line: 4511, column: 4}, end: {line: 4511, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/play.nix} |
-| text | linca.rclone.enable | {start: {line: 4515, column: 4}, end: {line: 4515, column: 25}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4530, column: 1}, end: {line: 4532, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4538, column: 1}, end: {line: 4540, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/rclone.nix | {start: {line: 4543, column: 4}, end: {line: 4543, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/rclone.nix} |
-| text | linca.sops.enable | {start: {line: 4547, column: 4}, end: {line: 4547, column: 23}} | {depth: 2, level: 2} |
-| code | true | {start: {line: 4562, column: 1}, end: {line: 4564, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4570, column: 1}, end: {line: 4572, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/sops.nix | {start: {line: 4575, column: 4}, end: {line: 4575, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/sops.nix} |
-| text | linca.tex.enable | {start: {line: 4579, column: 4}, end: {line: 4579, column: 22}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4594, column: 1}, end: {line: 4596, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4602, column: 1}, end: {line: 4604, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/tex.nix | {start: {line: 4607, column: 4}, end: {line: 4607, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/tex.nix} |
-| text | linca.work.enable | {start: {line: 4611, column: 4}, end: {line: 4611, column: 23}} | {depth: 2, level: 2} |
-| code | false | {start: {line: 4626, column: 1}, end: {line: 4628, column: 4}} | {lang: nix} |
-| code | true | {start: {line: 4634, column: 1}, end: {line: 4636, column: 4}} | {lang: nix} |
-| link | /home/linca/modules/work.nix | {start: {line: 4639, column: 4}, end: {line: 4639, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/work.nix} |
+ | {start: {line: 4436, column: 1}, end: {line: 4439, column: 4}} | {lang: nix} |
+| link | /home/modules/options.nix | {start: {line: 4442, column: 4}, end: {line: 4442, column: 103}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/options.nix} |
+| text | User Modules for linca | {start: {line: 4445, column: 3}, end: {line: 4445, column: 25}} | {depth: 1, level: 1} |
+| text | linca.agents.enable | {start: {line: 4446, column: 4}, end: {line: 4446, column: 25}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4460, column: 1}, end: {line: 4462, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4468, column: 1}, end: {line: 4470, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/agents.nix | {start: {line: 4473, column: 4}, end: {line: 4473, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/agents.nix} |
+| text | linca.gpg.pk.enable | {start: {line: 4477, column: 4}, end: {line: 4477, column: 26}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4493, column: 1}, end: {line: 4495, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4501, column: 1}, end: {line: 4503, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/gpg.nix | {start: {line: 4506, column: 4}, end: {line: 4506, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/gpg.nix} |
+| text | linca.play.enable | {start: {line: 4510, column: 4}, end: {line: 4510, column: 23}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4525, column: 1}, end: {line: 4527, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4533, column: 1}, end: {line: 4535, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/play.nix | {start: {line: 4538, column: 4}, end: {line: 4538, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/play.nix} |
+| text | linca.rclone.enable | {start: {line: 4542, column: 4}, end: {line: 4542, column: 25}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4557, column: 1}, end: {line: 4559, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4565, column: 1}, end: {line: 4567, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/rclone.nix | {start: {line: 4570, column: 4}, end: {line: 4570, column: 113}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/rclone.nix} |
+| text | linca.sops.enable | {start: {line: 4574, column: 4}, end: {line: 4574, column: 23}} | {depth: 2, level: 2} |
+| code | true | {start: {line: 4589, column: 1}, end: {line: 4591, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4597, column: 1}, end: {line: 4599, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/sops.nix | {start: {line: 4602, column: 4}, end: {line: 4602, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/sops.nix} |
+| text | linca.tex.enable | {start: {line: 4606, column: 4}, end: {line: 4606, column: 22}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4621, column: 1}, end: {line: 4623, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4629, column: 1}, end: {line: 4631, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/tex.nix | {start: {line: 4634, column: 4}, end: {line: 4634, column: 107}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/tex.nix} |
+| text | linca.work.enable | {start: {line: 4638, column: 4}, end: {line: 4638, column: 23}} | {depth: 2, level: 2} |
+| code | false | {start: {line: 4653, column: 1}, end: {line: 4655, column: 4}} | {lang: nix} |
+| code | true | {start: {line: 4661, column: 1}, end: {line: 4663, column: 4}} | {lang: nix} |
+| link | /home/linca/modules/work.nix | {start: {line: 4666, column: 4}, end: {line: 4666, column: 109}} | {level: 0, ordered: false, url: https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/work.nix} |

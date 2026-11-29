@@ -29,6 +29,7 @@ in
       gradia # 截图和编辑工具
       element-desktop
       funkcia.show-tray-items
+      funkcia.chromium-markdown-reader
       qq
     ];
 
@@ -55,6 +56,7 @@ in
 
     programs.thunderbird.enable = true;
     funkcia.hm.xdg.mime.defaultApplications.mailFormats = [ "thunderbird.desktop" ];
+    funkcia.hm.xdg.mime.defaultApplications.markdownFormats = [ "chromium-markdown-reader.desktop" ];
 
     i18n.inputMethod = {
       enable = true;

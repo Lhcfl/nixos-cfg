@@ -195,6 +195,10 @@ let
     mailFormats = [
       "x-scheme-handler/mailto"
     ];
+    markdownFormats = [
+      "text/markdown"
+      "text/x-markdown"
+    ];
     ebookFormats = [
       "application/epub+zip"
       "application/x-mobipocket-ebook"
