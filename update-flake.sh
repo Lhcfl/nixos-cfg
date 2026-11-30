@@ -18,4 +18,5 @@ exec nix flake update \
     sops-nix \
     yazi-everforest-medium \
     zen-browser \
+    nur \
     # rust-overlay \
