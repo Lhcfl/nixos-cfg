@@ -28,6 +28,8 @@
     gpg.pk.enable = true;
   };
 
+  home.packages = [ pkgs.ruby ];
+
   programs.ssh.settings = {
     "github.com" = {
       user = "Lhcfl";
