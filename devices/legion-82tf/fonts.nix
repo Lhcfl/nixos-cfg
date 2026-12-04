@@ -12,22 +12,18 @@
   #
   # 代价：这是跨分区的隐式依赖。分区没挂上时 fontconfig 只会打 warning 并跳过，
   # 字体静默消失而不会报错。
-  fonts.fontconfig.localConf = ''
-    <?xml version="1.0"?>
-    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
-    <fontconfig>
-      <dir>/media/c/Windows/Fonts</dir>
+  funkcia.os.fonts.conf = ''
+    <dir>/media/c/Windows/Fonts</dir>
 
-      <!-- 该目录里混着 192 个 16 位点阵 .fon（FreeType 不认，只会污染缓存） -->
-      <selectfont>
-        <acceptfont>
-          <glob>/media/c/Windows/Fonts/*</glob>
-        </acceptfont>
-        <rejectfont>
-          <glob>/media/c/Windows/Fonts/*.fon</glob>
-          <glob>/media/c/Windows/Fonts/*.FON</glob>
-        </rejectfont>
-      </selectfont>
-    </fontconfig>
+    <!-- 该目录里混着 192 个 16 位点阵 .fon（FreeType 不认，只会污染缓存） -->
+    <selectfont>
+      <acceptfont>
+        <glob>/media/c/Windows/Fonts/*</glob>
+      </acceptfont>
+      <rejectfont>
+        <glob>/media/c/Windows/Fonts/*.fon</glob>
+        <glob>/media/c/Windows/Fonts/*.FON</glob>
+      </rejectfont>
+    </selectfont>
   '';
 }
