@@ -28,12 +28,28 @@
         source-serif-pro
         nunito # Google 字体，圆润的无衬线体
 
+        # 衬线字体（类纸阅读 / PDF / 电子书）
+        literata # Google Play Books 的阅读字体，电子书正文长读首选
+        charis # 基于 Bitstream Charter，小字号/低分辨率下依然清晰
+        eb-garamond # Garamond 复刻，纸张感最强，适合大字号的纯阅读
+        libertinus # Linux Libertine 后继，学术正文与数学符号覆盖好
+
+        # 界面字体（现代无衬线，UI 观感优先）
+        inter # Rasmus Andersson 设计，Figma / GitHub 等大量 UI 在用
+        inter-nerdfont # 带 Nerd Fonts 图标补丁的 Inter
+        geist-font # Vercel 的 Geist Sans / Geist Mono
+        figtree # 几何风格，字重齐全
+        work-sans # 偏人文的 grotesque，正文可读性好
+
+        # 中文字体（屏幕阅读）
+        lxgw-neoxihei # 霞鹜新晰黑，思源黑体的屏幕优化版，小字号下更清爽
+        i-dot-ming # 一点明体，为屏幕阅读设计的明体，字重齐全
+
         # 代码字体
         nerd-fonts.liberation
         maple-mono.NF-CN-unhinted
         lxgw-wenkai-screen
         lxgw-wenkai
-        lxgw-wenkai-screen
 
         # 兼容字体
         hanazono # 花园明朝，覆盖了几乎所有的汉字
