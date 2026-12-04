@@ -10,7 +10,6 @@ in
   config = lib.mkIf cfg.enable {
     funkcia.os.presets.host = {
       btrfs-tools.enable = true;
-      collect-user.enable = true;
       programs.enable = true;
       root.enable = true;
       services.enable = true;
