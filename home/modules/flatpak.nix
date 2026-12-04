@@ -80,6 +80,12 @@ in
       (lib.mkIf cfg.mountFontConfig {
         funkcia.hm.flatpak.overrides.global =
           let
+            # 沙箱内只按 defaultFonts 选字体，CJK 固定用 SC
+            cjkFallback = {
+              sansSerif = "Noto Sans CJK SC";
+              serif = "Noto Serif CJK SC";
+            };
+
             defaults =
               lib.genAttrs
                 [
@@ -92,6 +98,9 @@ in
                   key:
                   config.fonts.fontconfig.defaultFonts.${key}
                   ++ (osConfig.fonts.fontconfig.defaultFonts.${key} or [ ])
+                  # 宿主把 CJK 家族挪进了 fontconfig 的 <match> 规则里，defaultFonts
+                  # 已经没有 CJK，沙箱拿不到，这里给沙箱补一个固定兜底。
+                  ++ lib.optionals (cjkFallback ? ${key}) [ cjkFallback.${key} ]
                 );
 
             mkGenericAlias = generic: families: ''
