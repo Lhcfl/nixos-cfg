@@ -28,9 +28,9 @@ def get-tasks () {
             name: "content:docs.md"
             description: "check the content of README.md"
             check: null
-            fix: { 
+            fix: {
                 let path = nix build --print-out-paths .#funkcia-options-doc-md --offline
-                open $path | save -f docs.md
+                cat $path | save -f docs.md
             }
         }
     ]
@@ -39,7 +39,7 @@ def get-tasks () {
 def main [
     --fix (-f) # auto fix errors
 ] {
-    def do-jobs [c] { 
+    def do-jobs [c] {
         if ($fix) {
             get-tasks | each $c
         } else {
@@ -62,7 +62,7 @@ def main [
         return { ok: false, err: $err.msg, name: $x.name }
     }}
     | where ok == false
-    
+
     if ($bad | is-not-empty) {
         for x in $bad {
             def indented [] {
@@ -79,8 +79,8 @@ def main [
         }
 
         let tmp = mktemp --suffix .json
-    
-        $bad 
+
+        $bad
         | to json
         | save -f $tmp
         | print $"Full report saved to ($tmp)"
