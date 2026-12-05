@@ -3,6 +3,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
 {
@@ -95,9 +96,13 @@
           source-han-sans
           source-han-serif
           lxgw-neoxihei # 霞鹜新晰黑，思源黑体的屏幕优化版，小字号下更清爽
+          nur.repos.linyinfeng.lxgw-neozhisong # 霞鹜新致宋，来自 NUR
+          inputs.lhcfl-nur.packages.${pkgs.stdenv.hostPlatform.system}.ximosong # 戏墨宋 SC，来自 Lhcfl/nur-packages
           i-dot-ming # 一点明体，为屏幕阅读设计的明体，字重齐全
           # 兼容字体
           hanazono # 花园明朝，覆盖了几乎所有的汉字
+          arphic-uming # 文鼎 PL 上海宋（AR PL UMing，明体）
+          arphic-ukai # 文鼎 PL 中楷（AR PL UKai，楷体）
         ];
 
         # 按 lang 改写 CJK 地区字形的规则，作为片段交给 funkcia.os.fonts.conf，

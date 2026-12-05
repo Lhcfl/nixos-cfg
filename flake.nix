@@ -189,5 +189,9 @@
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs";
     nur.inputs.flake-parts.follows = "flake-parts";
+
+    # 自己的 NUR 包，尚未进入 nix-community/NUR
+    lhcfl-nur.url = "github:Lhcfl/nur-packages";
+    lhcfl-nur.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
