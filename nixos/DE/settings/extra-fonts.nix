@@ -3,7 +3,6 @@
   pkgs,
   lib,
   config,
-  inputs,
   ...
 }:
 {
@@ -97,7 +96,7 @@
           source-han-serif
           lxgw-neoxihei # 霞鹜新晰黑，思源黑体的屏幕优化版，小字号下更清爽
           nur.repos.linyinfeng.lxgw-neozhisong # 霞鹜新致宋，来自 NUR
-          inputs.lhcfl-nur.packages.${pkgs.stdenv.hostPlatform.system}.ximosong # 戏墨宋 SC，来自 Lhcfl/nur-packages
+          nur.repos.Lhcfl.ximosong # 戏墨宋 SC，来自 NUR（Lhcfl/nur-packages）
           i-dot-ming # 一点明体，为屏幕阅读设计的明体，字重齐全
           # 兼容字体
           hanazono # 花园明朝，覆盖了几乎所有的汉字

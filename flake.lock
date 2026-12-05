@@ -307,26 +307,6 @@
         "type": "github"
       }
     },
-    "lhcfl-nur": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796452554,
-        "narHash": "sha256-KHFQcOH5g/wdBMBGTnRIxbD+oeMbQHshDasUHBgbzRY=",
-        "owner": "Lhcfl",
-        "repo": "nur-packages",
-        "rev": "6b3ee84ee2e8c9ef86bd955c809c84eebbee4645",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Lhcfl",
-        "repo": "nur-packages",
-        "type": "github"
-      }
-    },
     "linquebot_rs": {
       "inputs": {
         "crane": "crane_2",
@@ -521,11 +501,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796222664,
-        "narHash": "sha256-lIvIh5N9nYMtW8ycbJKoGm58DgNTpsiLiB09lvN3aSM=",
+        "lastModified": 1796487695,
+        "narHash": "sha256-b5Edrh6yoBXhFoQkdoNs3mGOF2NDkQOaeBU5qdPRsuM=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "1cecb1ab288913afa039148bc1519786d798e090",
+        "rev": "dff2c35cfc1742e51e71c35823d4fee89400e121",
         "type": "github"
       },
       "original": {
@@ -692,7 +672,6 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
-        "lhcfl-nur": "lhcfl-nur",
         "linquebot_rs": "linquebot_rs",
         "llm-agents": "llm-agents",
         "misskey-media-proxy": "misskey-media-proxy",
