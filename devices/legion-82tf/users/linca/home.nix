@@ -28,7 +28,10 @@
     gpg.pk.enable = true;
   };
 
-  home.packages = [ pkgs.ruby ];
+  home.packages = with pkgs; [
+    ruby
+    libwebp # cwebp / dwebp / gif2webp 等图片转换工具
+  ];
 
   programs.ssh.settings = {
     "github.com" = {
