@@ -37,10 +37,11 @@ nixpkgs#工具名` 运行，但请评估该工具的大小，以防下载太大�
   用 pandoc 来转换文档格式。例如，对于 curl 得到的 HTML 文档可以 pipe 进 `pandoc
   -t ansi` 来转换成 ANSI 格式的文本，便于查看。
 
-- 该系统已经配置了使用更现代的 CLI 工具，包括 `fd` 替换 find, `fzf`, `rg` 替换
-  grep, `eza`, `bat`, `nushell`（可用于复杂 shell 命令，替换 yq 和 jq）, `sd` 替
-  换 sed 等。可选地，可以使用这些现代化的 CLI 工具来完成各种搜索、替换等需求。用
-  户更喜欢你使用 javascript 而不是 python 来完成稍复杂的任务。
+- 该系统已经配置了使用更现代的 CLI 工具，包括 `fd`, `fzf` 替换 find, `rg` 替换
+  grep, `eza` 可以用于替换 ls, `bat` 替换 `cat`, `nushell`（可用于复杂 shell 命
+  令，替换 yq 和 jq）, `sd` 替换 sed 等。可选地，可以使用这些现代化的 CLI 工具来
+  完成各种搜索、替换等需求。用户更喜欢你使用 javascript 而不是 python 来完成稍复
+  杂的任务。
 
   `rg` 默认是递归搜索的，无需 `-r`。`rg -rn xxx` 的意思是把出现的 `xxx` 替换成
   `n`，这个错误之前的 AGENT 已经犯过很多次。
