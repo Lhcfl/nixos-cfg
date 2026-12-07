@@ -15,6 +15,7 @@
     - fd 替换 find
     - rg 替换 grep
     - fish 作为 interactive shell
+    - sd 替换 sed
   '';
 
   config = lib.mkIf config.funkcia.hm.modern-cli-tools.enable {
@@ -41,6 +42,10 @@
     programs.fd.enable = true;
 
     programs.ripgrep.enable = true;
+
+    home.packages = with pkgs; [
+      sd
+    ];
 
     programs.btop = {
       enable = true;

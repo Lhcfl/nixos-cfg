@@ -1098,6 +1098,47 @@ true
 
 
 
+## funkcia\.os\.fonts\.conf
+
+
+
+追加到系统 fontconfig ` local.conf ` 的 XML **片段**。
+
+片段里不要自带 ` <?xml version="1.0"?> `、` <!DOCTYPE ...> ` 与
+` <fontconfig> ` 根元素——外壳由本模块统一提供：一旦有任何片段，
+就用 ` lib.mkOrder 0 ` / ` lib.mkOrder 9999 ` 把整份文档包起来；
+为 ` null `（默认）时不插入任何外壳，也不碰其它模块写入的内容。
+
+多个模块可以同时设置，值会按模块顺序拼接在一起。
+
+
+
+*Type:*
+null or strings concatenated with “\\n”
+
+
+
+*Default:*
+
+```nix
+null
+```
+
+
+
+*Example:*
+
+```nix
+''
+  <dir>/some/font/dir</dir>
+''
+```
+
+*Declared by:*
+ - [/nixos/fonts\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/fonts.nix)
+
+
+
 ## funkcia\.os\.incus\.enable
 
 
@@ -3474,6 +3515,7 @@ Whether to enable 现代化的 CLI 工具，包括 fzf, ripgrep 等
  - fd 替换 find
  - rg 替换 grep
  - fish 作为 interactive shell
+ - sd 替换 sed
    \.
 
 

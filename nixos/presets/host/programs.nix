@@ -48,6 +48,7 @@
       openssl
       jq
       funkcia.run0-gui
+      file # agents always use `file` to stat files
     ];
   };
 }

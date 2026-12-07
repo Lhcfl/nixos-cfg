@@ -26,6 +26,7 @@
       zellij # terminal multiplexer
       gdu # better `du`
       btop # better htop
+      sd # better sed
     ];
   };
 }
