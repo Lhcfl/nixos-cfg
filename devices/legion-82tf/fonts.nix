@@ -1,4 +1,4 @@
-{
+{ ... }: {
   # 把双系统里 Windows 分区的字体目录（fstab 中以 ntfs3 只读挂在 /media/c）
   # 接入 fontconfig，但**只作为兜底**：
   #
