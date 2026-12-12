@@ -4,6 +4,7 @@
       # Applications
       {
         "Ctrl+Alt+T".actions.spawn = "kitty";
+        "Mod+Return".actions.spawn = "zellij terminal";
         "Mod+A".actions.spawn = "alacritty";
         "Mod+B".actions.spawn = "zen";
         "Mod+S".actions.spawn = "kitty nu";
