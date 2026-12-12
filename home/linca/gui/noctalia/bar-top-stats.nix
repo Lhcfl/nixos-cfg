@@ -12,6 +12,7 @@ in
       {
         match.namespace = "noctalia-bar-${barname}";
         blur = false;
+        blur_ignore_alpha = 0.2;
       };
 
   funkcia.hm.gui.noctalia.bars.${barname} = {
