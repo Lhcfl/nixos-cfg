@@ -844,11 +844,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795497948,
-        "narHash": "sha256-HRxR19laU4rxfQSTqKQ1lAZfefkwwWlnO01vZOq18Ak=",
+        "lastModified": 1797086349,
+        "narHash": "sha256-sWz9bZdp/ZAE3479wuj0TtX0jbFZz7fFi+En6DLyZhc=",
         "owner": "Lhcfl",
         "repo": "tessera",
-        "rev": "8fa64caaa8573a7881b7b9a36a5ab38f8cc8dfa0",
+        "rev": "71f6ea62e2fd6a60e8df9a6d0de49399ee9b232f",
         "type": "github"
       },
       "original": {
