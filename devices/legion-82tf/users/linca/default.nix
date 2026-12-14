@@ -9,7 +9,8 @@
       entries = {
         "moe.sable.client@data".mode = "mount";
         "moe.sable.client@data".source = "/home/linca/.var/app/moe.sable.client/data";
-        "moe.crychic@data".source = "/home/linca/.local/share/crychic.moe/";
+        "moe.crychic@data".source = "/home/linca/.local/share/crychic.moe";
+        "moe.crychic@cache".source = "/home/linca/.cache/crychic.moe";
       };
     };
   };
