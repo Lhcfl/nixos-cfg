@@ -1448,6 +1448,69 @@ null
 
 
 
+## funkcia\.os\.nocow\.entries
+
+
+
+键是唯一字符串（作为 ` target ` 下的目录名），值是期望是 NOCOW 的目录，
+该目录会被替换成指向 ` target/<键> ` 的软链接。
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  "moe.sable.client@data" = "/home/linca/.var/app/moe.sable.client/data";
+}
+```
+
+*Declared by:*
+ - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+
+
+
+## funkcia\.os\.nocow\.target
+
+
+
+已关闭 CoW（` chattr +C `）的 btrfs 子卷路径。每个条目会在它下面建一个
+` <id> ` 目录存放数据，再把 ` source ` 换成指向该目录的软链接。
+
+NOCOW 子卷是独立子卷，btrfs 快照不包含嵌套子卷，所以其中的数据不会被
+` /home ` 的快照覆盖，也不会因为共享 extent 而退回 CoW。
+
+
+
+*Type:*
+string
+
+
+
+*Example:*
+
+```nix
+"/home/linca/.local/nocow"
+```
+
+*Declared by:*
+ - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+
+
+
 ## funkcia\.os\.nsn\.enable
 
 

@@ -62,6 +62,13 @@ flake 用 flake-parts 组织。分层决定了改动该放哪：
 - GUI 程序放该用户的 `home/<username>/gui/`（而非 `programs/`），每份配置自己用
   `funkcia.hm.gui.enable` 守护。
 
+## 代码风格
+
+- `let ... in` 写在**用到它的地方**，不要把声明全堆在文件顶上：
+  - 在 `config` 里用 → `config = let ... in { ... };`
+  - 在 `config.xxx.yyy` 里用 → `config.xxx.yyy = let ... in ...;`
+  - 其它属性值（`options.*`、`perSystem` 之类）同理。
+
 ## 不要过度求证
 
 回答或做事时，投入的精力与任务本身相称。用户只是让你解释一个概念、问一个「怎么

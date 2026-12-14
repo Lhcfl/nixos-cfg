@@ -51,6 +51,11 @@
         "compress=zstd:3"
       ];
     };
+    "/home/linca/.local/nocow" = {
+      device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
+      fsType = "btrfs";
+      options = [ "subvol=@linca-nocow" ];
+    };
     "/boot" = {
       device = "/dev/disk/by-uuid/7E2C-2BF1";
       fsType = "vfat";
