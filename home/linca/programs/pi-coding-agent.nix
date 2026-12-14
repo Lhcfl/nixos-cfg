@@ -21,6 +21,7 @@
             "npm:pi-background-tasks@latest"
             "npm:pi-commandcode-provider"
             "npm:pi-token-speed"
+            "npm:pi-better-render"
           ];
           settings = {
             shellPath = "${lib.getExe pkgs.nushell}";
