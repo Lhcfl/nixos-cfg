@@ -316,11 +316,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1792855300,
-        "narHash": "sha256-Cu+npJtXcaZv6/mmD7apQl03UuUqntgvYZFNjPDp1ls=",
+        "lastModified": 1797221111,
+        "narHash": "sha256-uH7IDCReYJ7jP7kg7e9s8ONS25IVeknEB39t2UAMPSo=",
         "owner": "Lhcfl",
         "repo": "Linquebot_rs",
-        "rev": "ec42adba1250f715c75948228c65779a69cce7a9",
+        "rev": "30e4471ac144398785b56ebe5dcc494d0e7ea2d9",
         "type": "github"
       },
       "original": {
