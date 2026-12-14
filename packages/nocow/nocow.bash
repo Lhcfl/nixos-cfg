@@ -22,6 +22,19 @@ source=${2:?usage: nocow <id> <source> <target> [link|mount]}
 target=${3:?usage: nocow <id> <source> <target> [link|mount]}
 mode=${4:-link}
 
+# 去掉路径末尾的 /，否则 ln -s 会把它当成已存在的目录而报错
+strip_trailing_slash() {
+  local p=$1
+  while [ "${p%/}" != "$p" ] && [ "$p" != "/" ]; do
+    p=${p%/}
+  done
+  printf '%s' "$p"
+}
+
+id=$(strip_trailing_slash "$id")
+source=$(strip_trailing_slash "$source")
+target=$(strip_trailing_slash "$target")
+
 dest="$target/$id"
 
 case "$mode" in
