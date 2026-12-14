@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 {
@@ -19,14 +20,37 @@
     };
 
     entries = lib.mkOption {
-      type = lib.types.attrsOf lib.types.str;
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            source = lib.mkOption {
+              type = lib.types.str;
+              example = "/home/linca/.var/app/moe.sable.client/data";
+              description = "期望是 NOCOW 的目录。";
+            };
+            mode = lib.mkOption {
+              type = lib.types.enum [
+                "link"
+                "mount"
+              ];
+              default = "link";
+              description = ''
+                `link` 把 `source` 换成指向 `target/<键>` 的软链接；
+                `mount` 把 `target/<键>` bind mount 到 `source`。
+              '';
+            };
+          };
+        }
+      );
       default = { };
       example = {
-        "moe.sable.client@data" = "/home/linca/.var/app/moe.sable.client/data";
+        "moe.sable.client@data" = {
+          source = "/home/linca/.var/app/moe.sable.client/data";
+          mode = "mount";
+        };
       };
       description = ''
-        键是唯一字符串（作为 `target` 下的目录名），值是期望是 NOCOW 的目录，
-        该目录会被替换成指向 `target/<键>` 的软链接。
+        键是唯一字符串（作为 `target` 下的目录名）。
       '';
     };
   };
@@ -42,20 +66,25 @@
       hashOf = id: builtins.substring 0 8 (builtins.hashString "sha256" id);
 
       mkUnit =
-        id: source:
+        id: entry:
         lib.nameValuePair "nocow-${slugOf id}-${hashOf id}" {
-          description = "Point ${source} at the NOCOW subvolume ${cfg.target}/${id}";
+          description = "Point ${entry.source} at the NOCOW subvolume ${cfg.target}/${id}";
           wantedBy = [ "multi-user.target" ];
           after = [ "local-fs.target" ];
-          unitConfig.RequiresMountsFor = [ source ];
+          unitConfig.RequiresMountsFor = [ entry.source ];
+
+          # mount 模式下这条路径会被声明成 fileSystems，建立数据的 unit 必须跑在
+          # 它的 .mount 之前，否则开机时挂载会先执行然后因为没有源目录而失败。
+          before = lib.optional (entry.mode == "mount") "${utils.escapeSystemdPath entry.source}.mount";
 
           serviceConfig = {
             Type = "oneshot";
             ExecStart = lib.concatStringsSep " " [
               (lib.getExe pkgs.funkcia.nocow)
               (lib.escapeShellArg id)
-              (lib.escapeShellArg source)
+              (lib.escapeShellArg entry.source)
               (lib.escapeShellArg cfg.target)
+              (lib.escapeShellArg entry.mode)
             ];
             # 第一次复制可能远超 oneshot 默认的 90 秒
             TimeoutStartSec = "infinity";
@@ -66,5 +95,14 @@
     in
     lib.mkIf (cfg.entries != { }) {
       systemd.services = lib.mapAttrs' mkUnit cfg.entries;
+
+      fileSystems = lib.mapAttrs' (
+        id: entry:
+        lib.nameValuePair entry.source {
+          device = "${cfg.target}/${id}";
+          fsType = "none";
+          options = [ "bind" ];
+        }
+      ) (lib.filterAttrs (_: entry: entry.mode == "mount") cfg.entries);
     };
 }

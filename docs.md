@@ -1452,13 +1452,12 @@ null
 
 
 
-键是唯一字符串（作为 ` target ` 下的目录名），值是期望是 NOCOW 的目录，
-该目录会被替换成指向 ` target/<键> ` 的软链接。
+键是唯一字符串（作为 ` target ` 下的目录名）。
 
 
 
 *Type:*
-attribute set of string
+attribute set of (submodule)
 
 
 
@@ -1474,8 +1473,60 @@ attribute set of string
 
 ```nix
 {
-  "moe.sable.client@data" = "/home/linca/.var/app/moe.sable.client/data";
+  "moe.sable.client@data" = {
+    mode = "mount";
+    source = "/home/linca/.var/app/moe.sable.client/data";
+  };
 }
+```
+
+*Declared by:*
+ - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+
+
+
+## funkcia\.os\.nocow\.entries\.\<name>\.mode
+
+
+
+` link ` 把 ` source ` 换成指向 ` target/<键> ` 的软链接；
+` mount ` 把 ` target/<键> ` bind mount 到 ` source `。
+
+
+
+*Type:*
+one of “link”, “mount”
+
+
+
+*Default:*
+
+```nix
+"link"
+```
+
+*Declared by:*
+ - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+
+
+
+## funkcia\.os\.nocow\.entries\.\<name>\.source
+
+
+
+期望是 NOCOW 的目录。
+
+
+
+*Type:*
+string
+
+
+
+*Example:*
+
+```nix
+"/home/linca/.var/app/moe.sable.client/data"
 ```
 
 *Declared by:*

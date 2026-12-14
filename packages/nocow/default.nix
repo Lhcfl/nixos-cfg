@@ -8,7 +8,10 @@ in
     {
       packages.${name} = pkgs.writeShellApplication {
         name = "nocow";
-        runtimeInputs = [ pkgs.uutils-coreutils-noprefix ];
+        runtimeInputs = [
+          pkgs.uutils-coreutils-noprefix
+          pkgs.util-linux
+        ];
 
         text = builtins.readFile ./nocow.bash;
 

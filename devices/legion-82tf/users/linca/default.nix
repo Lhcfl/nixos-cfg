@@ -6,7 +6,10 @@
 
     nocow = {
       target = "/home/linca/.local/nocow";
-      entries."moe.sable.client@data" = "/home/linca/.var/app/moe.sable.client/data";
+      entries."moe.sable.client@data" = {
+        source = "/home/linca/.var/app/moe.sable.client/data";
+        mode = "mount";
+      };
     };
   };
 
