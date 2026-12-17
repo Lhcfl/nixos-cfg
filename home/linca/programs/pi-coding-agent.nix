@@ -23,15 +23,7 @@
             "npm:pi-token-speed"
             "npm:pi-better-render"
           ];
-          settings = {
-            shellPath = "${lib.getExe pkgs.nushell}";
-            shellCommandPrefix = "source ${../assets/pi-agent-config.nu}";
-          };
         };
-
-        home.file.".pi/agent/APPEND_SYSTEM.md".text = ''
-          Your bash tool is replaced by nushell. Use nushell syntax.
-        '';
 
         # bash 工具未给出 timeout 时注入默认 3 秒，并在被它杀掉后提醒 agent。
         home.file.".pi/agent/extensions/bash-timeout.ts".source = ../assets/pi-bash-timeout.ts;
