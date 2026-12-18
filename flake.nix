@@ -94,11 +94,9 @@
         # ======================================
         home = {
           debian-82tf.system = "x86_64-linux";
-          debian-82tf.config = { ... }: {
-            imports = [ ./home/linca/home.nix ];
-            home.stateVersion = "26.05";
-            linca.sops.enable = false;
-          };
+          debian-82tf.config = import ./home-devices/debian-82tf/home.nix;
+          wsl.system = "x86_64-linux";
+          wsl.config = import ./home-devices/wsl/home.nix;
         };
 
         flake = {
