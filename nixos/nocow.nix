@@ -67,15 +67,27 @@
 
       mkUnit =
         id: entry:
+        let
+          isMount = entry.mode == "mount";
+          mountUnit = "${utils.escapeSystemdPath entry.source}.mount";
+        in
         lib.nameValuePair "nocow-${slugOf id}-${hashOf id}" {
           description = "Point ${entry.source} at the NOCOW subvolume ${cfg.target}/${id}";
           wantedBy = [ "multi-user.target" ];
-          after = [ "local-fs.target" ];
-          unitConfig.RequiresMountsFor = [ entry.source ];
 
           # mount 模式下这条路径会被声明成 fileSystems，建立数据的 unit 必须跑在
           # 它的 .mount 之前，否则开机时挂载会先执行然后因为没有源目录而失败。
-          before = lib.optional (entry.mode == "mount") "${utils.escapeSystemdPath entry.source}.mount";
+          # 但它不能排在 local-fs.target 之后：bind mount 本身 Before=local-fs.target，
+          # 而默认服务依赖要求 After=sysinit.target（sysinit.target 又 After=local-fs.target），
+          # 会形成排序循环，systemd 会因此把系统标成 degraded。所以 mount 模式关闭
+          # 默认依赖，只依赖 NOCOW 子卷所在的挂载和目标路径的挂载。
+          before = lib.optional isMount mountUnit;
+          unitConfig.DefaultDependencies = !isMount;
+          unitConfig.RequiresMountsFor =
+            if isMount then [ cfg.target ] else [ entry.source ];
+
+          # link 模式直接把 source 换成软链接，不需要赶在 local-fs.target 之前。
+          after = lib.optional (!isMount) "local-fs.target";
 
           serviceConfig = {
             Type = "oneshot";
