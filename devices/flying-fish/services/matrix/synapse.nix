@@ -20,6 +20,34 @@ in
     sopsFile = ./secret-config.yaml;
   };
 
+  sops.secrets."matrix-rtc/as_token" = {
+    inherit owner;
+  };
+
+  sops.secrets."matrix-rtc/hs_token" = {
+    inherit owner;
+  };
+
+  sops.templates."lk-jwt-service-registration.yaml" = {
+    inherit owner;
+    restartUnits = [ "matrix-synapse.service" ];
+    content = ''
+      id: lk-jwt-service
+      url: null
+      as_token: "${config.sops.placeholder."matrix-rtc/as_token"}"
+      hs_token: "${config.sops.placeholder."matrix-rtc/hs_token"}"
+      sender_localpart: _lk_jwt_service
+      namespaces:
+        users:
+          - exclusive: false
+            regex: ".*"
+      io.element.msc4502.scopes:
+        - "urn:matrix:client:io.element.msc4502:rooms:is_joined"
+      io.element.msc4512.proxy_prefix: "rtc/livekit"
+      io.element.msc4512.proxy_url: "https://rtc.li7g.com/livekit/jwt-stelpolva"
+    '';
+  };
+
   funkcia.os.domains.mat = { };
 
   services.matrix-synapse = {
@@ -58,13 +86,43 @@ in
       # MSC4140 延迟事件（delayed events）：设成任意正时长即开启
       max_event_delay_duration = "24h";
 
+      rc_delayed_event_mgmt = {
+        per_second = 1;
+        burst_count = 20;
+      };
+
       experimental_features = {
+        # MSC4075 认证路由 / MSC4143 MatrixRTC / MSC4502、MSC4512 Appservice 代理
+        msc4075_enabled = true;
+        msc4143_enabled = true;
+        msc4502_enabled = true;
+        msc4512_enabled = true;
+
         # MSC4354 粘性事件（sticky events）
         msc4354_enabled = true;
 
         # MSC2654 未读数（unread counts）
         msc2654_enabled = true;
       };
+
+      matrix_rtc = {
+        transports = [
+          {
+            type = "m.livekit";
+            url = "wss://rtc.li7g.com/livekit/sfu";
+          }
+          {
+            type = "livekit";
+            url = "wss://rtc.li7g.com/livekit/sfu";
+            livekit_service_url = "https://rtc.li7g.com/livekit/jwt-stelpolva";
+          }
+        ];
+        advertise_msc4195_stable = true;
+      };
+
+      app_service_config_files = [
+        config.sops.templates."lk-jwt-service-registration.yaml".path
+      ];
 
       room_list_publication_rules = [
         { action = "allow"; }
@@ -119,6 +177,26 @@ in
           return = "200 '${
             builtins.toJSON {
               "m.server" = "${domain}:443";
+            }
+          }'";
+        };
+
+        "= /.well-known/matrix/client" = {
+          extraConfig = ''
+            default_type application/json;
+            add_header Access-Control-Allow-Origin * always;
+          '';
+          return = "200 '${
+            builtins.toJSON {
+              "m.homeserver" = {
+                base_url = "https://${domain}";
+              };
+              "org.matrix.msc4143.rtc_foci" = [
+                {
+                  type = "livekit";
+                  livekit_service_url = "https://rtc.li7g.com/livekit/jwt-stelpolva";
+                }
+              ];
             }
           }'";
         };
