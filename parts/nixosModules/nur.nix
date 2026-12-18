@@ -1,6 +1,11 @@
 # https://github.com/nix-community/NUR
-{ inputs, ... }: {
-  flake.nixosModules.nur = {
+{ inputs, ... }:
+let
+  module = {
     nixpkgs.overlays = [ inputs.nur.overlays.default ];
   };
+in
+{
+  flake.nixosModules.nur = module;
+  flake.homeModules.nur = module;
 }

@@ -57,7 +57,7 @@ in
         config
       ];
 
-      extraSpecialArgs = { inherit inputs funkcia-utils; };
+      extraSpecialArgs = { inherit inputs funkcia-utils self; };
     }
   );
 }

@@ -1,6 +1,7 @@
 # https://github.com/numtide/llm-agents.nix
-{ inputs, ... }: {
-  flake.nixosModules.llm-agents = {
+{ inputs, ... }:
+let
+  module = {
     nixpkgs.overlays = [ inputs.llm-agents.overlays.shared-nixpkgs ];
 
     nix.settings = {
@@ -10,4 +11,8 @@
       ];
     };
   };
+in
+{
+  flake.nixosModules.llm-agents = module;
+  flake.homeModules.llm-agents = module;
 }

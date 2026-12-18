@@ -61,6 +61,7 @@
             (filesystem-modules.mkModule { directory = ./fixes; })
             home-manager.nixosModules.home-manager
             sops-nix.nixosModules.sops
+            self.nixosModules.nix
             self.nixosModules.default
             self.nixosModules.nur
           ];

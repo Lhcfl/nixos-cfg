@@ -5,6 +5,7 @@
 }:
 {
   programs.home-manager.enable = true;
+  programs.nh.enable = true;
 
   funkcia.hm.avatar = ./assets/avatar-trans.png;
   funkcia.hm.modern-cli-tools.enable = true;

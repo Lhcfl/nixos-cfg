@@ -5,7 +5,15 @@
   ...
 }:
 {
-  config = lib.mkIf config.linca.work.enable (
+  options.linca.agents.pi.enable =
+    lib.mkEnableOption ''
+      enable pi agent
+    ''
+    // {
+      default = config.linca.agents.enable;
+    };
+
+  config = lib.mkIf config.linca.agents.pi.enable (
     lib.mkMerge [
       {
         home.packages = [
