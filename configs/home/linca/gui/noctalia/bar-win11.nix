@@ -57,6 +57,8 @@
             "steam"
             "Bitwarden_status_icon_1"
             "@sable/electron_status_icon_1"
+            "crychic.moe"
+            "dev.zellij.Zellij"
           ];
         }
         {
