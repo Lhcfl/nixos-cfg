@@ -5,7 +5,7 @@
 }:
 {
   home.stateVersion = "27.05";
-  home.sessionVariables.NH_HOME_FLAKE = "/home/linca/nixos-cfg#wsl";
+  home.sessionVariables.NH_HOME_FLAKE = "/home/linca/nixos-cfg#linca@wsl";
   nix.package = pkgs.nix;
 
   imports = [
