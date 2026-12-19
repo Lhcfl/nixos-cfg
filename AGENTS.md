@@ -6,7 +6,7 @@
 inputs、 CI、可用的 skill 这类事实会变，不要靠记忆，先现查：
 
 ```bash
-ls parts/ packages/ devices/ nixos/ home/ scripts/  # 各层有什么
+ls configs/ modules/ packages/ fixes/ scripts/         # 各层有什么
 cat flake.nix                                         # inputs 与设备接线
 nix flake show                                        # flake 的所有输出
 ls .github/workflows/                                 # CI
@@ -24,26 +24,30 @@ lint 的 `content:docs.md` 任务生成。）
 
 flake 用 flake-parts 组织。分层决定了改动该放哪：
 
-- 共享 NixOS 模块 → `nixos/`（导出 `nixosModules.default`）
-- 共享 Home Manager 模块 → `home/modules/`（导出 `homeModules.default`）
-- 设备专属 → `devices/<hostname>/`
-- 用户专属 → `home/<user>/`
-- 设备上的用户覆盖 → `devices/<hostname>/users/<user>/`（叠加在 `home/<user>/`
-  之上）
+- 共享 NixOS 模块与预设 → `modules/nixos/`（导出 `nixosModules.default`）
+- 共享 Home Manager 模块 → `modules/home/`（导出 `homeModules.default`）
+- 设备专属 → `configs/nixos/<hostname>/`
+- 用户专属 → `configs/home/<username>/`
+- 独立 Home Manager 实例 → `configs/home/<username>@<id>/`（由
+  `configs/parts/home.nix` 的 `home.instances` 注册）
+- 设备上的用户覆盖 → `configs/nixos/<hostname>/users/<user>/`（叠加在
+  `configs/home/<username>/` 之上）
+- Nix / nixpkgs 共享配置 → `configs/nix/`（通过 `nixosModules.nixConfig` /
+  `homeModules.nixConfig` 注入）
 - 对所有设备/用户生效的上游修复（`overrideAttrs`）→ `fixes/`（被前置注入）
 
-`parts/` 是 flake-parts 模块（定义 flake 输出与自定义选项），`packages/` 下每个
-子目录是一个 flake-parts 模块，通常以一个 `perSystem.packages.<name>` 加同名
-`overlayAttrs` 的形式暴露（名字不一定等于目录名，例如 `packages/docs` 导出的是
-`funkcia-options-doc*`；纯构建产物如 `installer-iso` 不导出 overlay）。两者都由
-`flake.nix` 自动导入。
+`modules/parts/` 是 flake-parts 模块（定义 flake 输出与自定义选项），
+`configs/parts/` 是具体的 flake-parts 配置（设备、home 实例、文档、ISO 等）。
+`packages/` 下每个子目录是一个 flake-parts 模块，通常以一个
+`perSystem.packages.<name>` 加同名 `overlayAttrs` 的形式暴露（名字不一定等于目录
+名）。三者都由 `flake.nix` 自动导入。
 
-`devices/` 下的目录并不都是设备：`devices/installer-iso/` 是 ISO 构建目标，被
-`packages/installer-iso` 拿去组 `nixosSystem`，不在 `nixosConfigurations` 里。
+`configs/install-iso/gui/` 是 ISO 构建目标，被 `configs/parts/install-iso.nix`
+拿去组 `nixosSystem`，不在 `nixosConfigurations` 里。
 
-`nixos/`、`home/modules/`、`fixes/` 都是递归自动导入
-（`filesystem-modules.mkModule`）。该工具提供了 `this` 注入，`this.options` 被展
-开为目录对应模块名。下划线 `_` 开头的文件会被忽略。
+`modules/nixos/`、`modules/home/`、`modules/parts/`、`configs/nix/`、`fixes/` 都
+是递归自动导入（`filesystem-modules.mkModule`）。该工具提供了 `this` 注入，
+`this.options` 被展开为目录对应模块名。下划线 `_` 开头的文件会被忽略。
 
 ## 名称与开关约定
 
@@ -59,8 +63,8 @@ flake 用 flake-parts 组织。分层决定了改动该放哪：
   opt-in。
 - 用户级开关以**用户名**为命名空间（`<username>.*`），例如用户名 linca 的
   `linca.play`、`linca.work`、`linca.sops`。
-- GUI 程序放该用户的 `home/<username>/gui/`（而非 `programs/`），每份配置自己用
-  `funkcia.hm.gui.enable` 守护。
+- GUI 程序放该用户的 `configs/home/<username>/gui/`（而非 `programs/`），每份配
+  置自己用 `funkcia.hm.gui.enable` 守护。
 
 ## 代码风格
 
@@ -105,12 +109,12 @@ flake 用 flake-parts 组织。分层决定了改动该放哪：
 
 0. 确定当前机器。使用 `hostname` 确定当前机器名（在本仓库中设备名总是等于
    hostname，`nixosConfigurations` 也用这个名字；例外是
-   `devices/installer-iso/`，它不是设备）。
+   `configs/install-iso/gui/`，它不是设备）。
 
 1. 确定模块范围。判断这属于哪一层配置（见上文“结构约定”）。
 
    若改动全局共享模块，会影响所有设备，先向用户确认影响面；若只涉及
-   `devices/name/` 或 `home/name/`，可直接进行。
+   `configs/nixos/<hostname>/` 或 `configs/home/<username>/`，可直接进行。
 
 2. 先搜索是否有现成模块。在项目本地用 `rg` 搜现成的 `funkcia.os.` /
    `funkcia.hm.` 开关与实现。如果有共用模块，思考对它修改会造成多少影响。
@@ -205,10 +209,11 @@ nu scripts/lint/app.nu -f
 - 作为 NixOS 配置仓库，传统的 `feat` `refactor` 之类的 type 没有意义，不写
 - 使用 `part (scope): subject` 作为格式
 - part 是改动的哪个部位。下面列出一些例子：
-  - 改动 `devices/legion-82tf` 时，part 是 `legion-82tf`
-  - 改动 `devices/legion-82tf/users/linca` 时，part 是 `legion-82tf/linca`
+  - 改动 `configs/nixos/legion-82tf` 时，part 是 `legion-82tf`
+  - 改动 `configs/nixos/legion-82tf/users/linca` 时，part 是 `legion-82tf/linca`
+  - 改动 `configs/home/linca` 时，part 是 `linca`
   - 改动 `packages/commit` 时，part 是 `packages`
-  - 改动 `parts/` 时，part 是 `parts`
+  - 改动 `modules/parts/` 或 `configs/parts/` 时，part 是 `parts`
 - 最前面加一个与改动最贴切的 emoji，后接一个空格
 - subject 的语言与改动内容保持一致，不超过 72 个字符
 - 确有需要时，空一行后补充正文

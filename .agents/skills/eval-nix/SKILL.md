@@ -63,7 +63,8 @@ nix eval --json .#nixosConfigurations.HOST.config.environment.systemPackages \
 
 ## 4. 隔离测试单个模块（不加载整机配置）
 
-在 srcipts/test-module 下有现成的脚本帮助做隔离测试。例如，如果 `/tmp/example.nix` 内容如下：
+在 scripts/test-module 下有现成的脚本帮助做隔离测试。例如，如果
+`/tmp/example.nix` 内容如下：
 
 ```nix
 { lib, ... }: {
@@ -100,8 +101,10 @@ builtins.trace "some.thing = ${toString config.some.thing}" config.some.thing
 
 - `attribute 'x' missing`：选项未定义或层级写错 —— 回到第 1 节搜索。
 - `The option 'x' is used but not defined`：忘了 import 定义它的模块。
-- `infinite recursion`：`config.x` 依赖自身；改用 `options` / `mkIf` / `lib.mkDefault`。
-- `value is a function`：`--json` 遇到函数；用 `--apply` 先取字段，或改用 `nix repl`。
+- `infinite recursion`：`config.x` 依赖自身；改用 `options` / `mkIf` /
+  `lib.mkDefault`。
+- `value is a function`：`--json` 遇到函数；用 `--apply` 先取字段，或改用 `nix
+  repl`。
 
 ## 7. 陷阱清单
 

@@ -24,6 +24,9 @@
     }:
     let
       inherit (nixpkgs) lib;
+      inherit (filesystem-modules) mkModule;
+
+      NAME = "funkcia";
 
       funkcia-utils = {
         projectPath = path: ./. + path;
@@ -33,7 +36,40 @@
         directory = ./utils;
       });
 
-      flakeModules.default = filesystem-modules.mkModule { directory = ./parts; };
+      flake = {
+        flakeModules.default = mkModule {
+          directory = ./modules/parts;
+        };
+
+        nixosModules.default = mkModule {
+          directory = ./modules/nixos;
+          base = [ NAME ] ++ [ "os" ];
+        };
+
+        homeModules.default = mkModule {
+          directory = ./modules/home;
+          base = [ NAME ] ++ [ "hm" ];
+        };
+
+        nixosModules.nixConfig = mkModule {
+          directory = ./configs/nix;
+          _module.args = {
+            funkcia-target = "nixos";
+          };
+        };
+
+        homeModules.nixConfig = mkModule {
+          directory = ./configs/nix;
+          _module.args = {
+            funkcia-target = "home";
+          };
+        };
+
+        nixosModules.fixes = mkModule {
+          directory = ./fixes;
+        };
+      };
+
     in
     inputs.flake-parts.lib.mkFlake
       {
@@ -41,83 +77,13 @@
         specialArgs = { inherit funkcia-utils; };
       }
       {
+        inherit flake;
+
         imports = [
-          flake-parts.flakeModules.easyOverlay
-          home-manager.flakeModules.home-manager
-          flakeModules.default
+          flake.flakeModules.default
           (funkcia-utils.files.mkDirModule ./packages)
+          (funkcia-utils.files.mkDirModule ./configs/parts)
         ];
-
-        # aarch64-linux 只用于构建 installer-iso（见 packages/installer-iso）；
-        # 设备与 home 配置仍只针对 x86_64-linux。
-        systems = [
-          "x86_64-linux"
-          "aarch64-linux"
-        ];
-
-        nixos = {
-          sharedModules = [
-            ./home/home-manager.nix
-            (filesystem-modules.mkModule { directory = ./fixes; })
-            home-manager.nixosModules.home-manager
-            sops-nix.nixosModules.sops
-            self.nixosModules.nix
-            self.nixosModules.default
-            self.nixosModules.nur
-          ];
-
-          devices = {
-            legion-82tf.imports = [
-              ./devices/legion-82tf/configuration.nix
-              self.nixosModules.llm-agents
-              self.nixosModules.rust-overlay
-              lanzaboote.nixosModules.lanzaboote
-              nixos-hardware.nixosModules.lenovo-legion-16iah7h
-            ];
-
-            dell-workstation.imports = [
-              ./devices/dell-workstation/configuration.nix
-              self.nixosModules.llm-agents
-              self.nixosModules.rust-overlay
-            ];
-
-            flying-fish.imports = [
-              disko.nixosModules.disko
-              misskey-media-proxy.nixosModules.default
-              flake-cloudreve.nixosModules.default
-              ./devices/flying-fish/configuration.nix
-            ];
-          };
-        };
-
-        # ======================================
-        #  Home Manager Configurations
-        # ======================================
-        home = {
-          debian-82tf.system = "x86_64-linux";
-          debian-82tf.config = import ./home-devices/debian-82tf/home.nix;
-          wsl.system = "x86_64-linux";
-          wsl.config = import ./home-devices/wsl/home.nix;
-        };
-
-        flake = {
-          inherit flakeModules;
-
-          homeModules.default = filesystem-modules.mkModule {
-            directory = ./home/modules;
-            base = [
-              "funkcia"
-              "hm"
-            ];
-          };
-
-          homeModules.shared.imports = [
-            nix-index-database.homeModules.default
-            plum-nix.homeModules.default
-            sops-nix.homeManagerModules.sops
-            tessera.homeModules.default
-          ];
-        };
       };
 
   inputs = {

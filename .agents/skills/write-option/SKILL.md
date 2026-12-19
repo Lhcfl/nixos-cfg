@@ -10,31 +10,32 @@ description: Guides creating a NixOS / Home Manager `mkOption` by reusing existi
 
 ## 1. 先确认必要性
 
-- 只有当同一份配置**明确至少有两处复用**（两台设备、两个用户，或同一模块内两份重复
-  配置）时，才值得抽成 option。
-- 只有一处使用 → **不要**写 option，直接写在该设备的 `configuration.nix` 或用户的
-  `home.nix` 里。
+- 只有当同一份配置**明确至少有两处复用**（两台设备、两个用户，或同一模块内两份重
+  复配置）时，才值得抽成 option。
+- 只有一处使用 → **不要**写 option，直接写在该设备的 `configuration.nix` 或用户
+  的 `home.nix` 里。
 
-命名空间见 `AGENTS.md`：`funkcia.os.*`（NixOS 范围）、`funkcia.hm.*`（Home Manager
-范围）、用户级用 `<username>.*`。
+命名空间见 `AGENTS.md`：`funkcia.os.*`（NixOS 范围）、`funkcia.hm.*`（Home
+Manager 范围）、用户级用 `<username>.*`。
 
 ## 2. 读现有 module，照它的风格写
 
 不要凭空设计。先找到同类模块，跟着它的写法来：
 
 ```bash
-rg -l 'mkEnableOption|mkOption' modules home --type nix
-rg -n 'funkcia\.(os|hm)\.' modules home --type nix | head
+rg -l 'mkEnableOption|mkOption' modules/nixos modules/home --type nix
+rg -n 'funkcia\.(os|hm)\.' modules/nixos modules/home --type nix | head
 ```
 
 可参考的范本：
 
-- NixOS 开关：`modules/btrbk.nix`、`modules/flatpak.nix`、`modules/gui/default.nix`
+- NixOS 开关：`modules/nixos/btrbk.nix`、`modules/nixos/flatpak.nix`、
+  `modules/nixos/DE/default.nix`
 - Home Manager 开关（`enable` 默认跟随 `osConfig`）：
-  `home/modules/gui/gui.nix`、`home/modules/gui/umbriel.nix`
-- 结构化 `settings`（配 `pkgs.formats`）：`home/modules/gui/noctalia.nix`
-- 子模块 / 自由格式：`home/modules/programs/pi.nix`、`modules/user.nix`
-- 用户级开关：`home/linca/modules/work.nix`
+  `modules/home/gui/gui.nix`、`modules/home/flatpak.nix`
+- 结构化 `settings`（配 `pkgs.formats`）：`modules/home/gui/noctalia.nix`
+- 子模块 / 自由格式：`modules/home/programs/pi.nix`、`modules/nixos/user.nix`
+- 用户级开关：`configs/home/linca/modules/work.nix`
 
 骨架与风格：
 
@@ -54,15 +55,17 @@ in
 }
 ```
 
-- `enable` 用 `lib.mkEnableOption`；需要默认跟随上游时用
-  `lib.mkEnableOption "..." // { default = osConfig... or false; defaultText = lib.literalExpression "..."; }`。
+- `enable` 用 `lib.mkEnableOption`；需要默认跟随上游时用 `lib.mkEnableOption
+  "..." // { default = osConfig... or false; defaultText = lib.literalExpression
+  "..."; }`。
 - `description` / `example` 的写法见下一节。
 - `let` 绑定放到它用到的位置，不要全部提到文件顶部；只在多处复用时才上提。
 
 ## 3. 写 description
 
-`description` 是使用者在 `nh search options` 和文档里读到的**描述**，不是手册。它只
-回答「这是什么、有什么关键限制、去哪看」；取舍分析、实现细节、教程都不属于它。
+`description` 是使用者在 `nh search options` 和文档里读到的**描述**，不是手册。
+它只回答「这是什么、有什么关键限制、去哪看」；取舍分析、实现细节、教程都不属于
+它。
 
 - 一句话说清是什么。短到只有产品名（“用 oo7”）没有信息量：
 
@@ -85,9 +88,11 @@ in
   ```
 
 - 外部项目 / 上游 wiki 用 nixpkgs 的写法 `see <https://...>`。
-- 文档内部引用用角色：`{option}`、`{command}`、`{env}`、`{manpage}`、`{file}`，例如
+- 文档内部引用用角色：`{option}`、`{command}`、`{env}`、`{manpage}`、`{file}`，
+  例如
   ``{option}`funkcia.os.keyring.provider.oo7.tpm2.enable` ``、``{command}`nixos-rebuild` ``。
-- `lib.mkEnableOption "..."` 里只写「做什么」，不要再自己写 “Whether to enable …”：
+- `lib.mkEnableOption "..."` 里只写「做什么」，不要再自己写 “Whether to enable
+  …”：
 
   ```nix
   enable = lib.mkEnableOption "Secret Service（org.freedesktop.secrets）";
@@ -117,14 +122,16 @@ nh search options {keyword} --scope=home-manager   # 或 --scope=nixpkgs
 
 类型选择（优先用最具体的，`anything` / 裸 `str` 是最后手段）：
 
-- 程序的结构化配置 → `pkgs.formats.<fmt> { }.type`，并配 `.generate` 一起用，例如
-  `inherit (toml) type;`（见 `noctalia.nix`）。现有格式：`json`、`toml`、`yaml`、
+- 程序的结构化配置 → `pkgs.formats.<fmt> { }.type`，并配 `.generate` 一起用，例
+  如 `inherit (toml) type;`（见 `noctalia.nix`）。现有格
+  式：`json`、`toml`、`yaml`、
   `yaml_1_1`、`yaml_1_2`、`ini`、`iniWithGlobalSection`、`gitIni`、`nixConf`。
-- KDL → 用 `inputs.nix-kdl.kdl` 的 `kdl.formats.v1 [ ... ]`，**不是** `lib.types.lines`。
+- KDL → 用 `inputs.nix-kdl.kdl` 的 `kdl.formats.v1 [ ... ]`，**不是**
+  `lib.types.lines`。
 - 需要跨模块拼接的纯文本 → `lib.types.lines`（仅此场景）。
 - 开关 → `lib.mkEnableOption`；标量 → `lib.types.{str,int,bool,port,path,…}`。
-- 自定义结构 → `lib.types.attrsOf (lib.types.submodule { … })`，需要透传额外键时加
-  `freeformType = lib.types.attrsOf lib.types.anything;`。
+- 自定义结构 → `lib.types.attrsOf (lib.types.submodule { … })`，需要透传额外键时
+  加 `freeformType = lib.types.attrsOf lib.types.anything;`。
 
 库函数 / 类型拿不准时，用 noogle 查（配合 agent-browser）：
 
@@ -145,30 +152,24 @@ nu scripts/test-module/app.nu /tmp/example.nix
 harness 只注入 `pkgs` 和 `lib`，所以：
 
 - 只依赖 `pkgs`/`lib` 的模块，直接把模块写进 `/tmp/example.nix` 就能测。
-- 依赖 `osConfig`、`inputs` 或别的模块选项时，在**同一个输入文件**里用 `imports` 拼
-  上「目标模块 + 最小 stub + 用例」。注意：一个 module 里一旦出现 `options`，就不能
-  在顶层再放 `_module` 之类的属性，`_module.args` 必须单独放一个 module。
+- 依赖 `osConfig`、`inputs` 或别的模块选项时，在**同一个输入文件**里用 `imports`
+  拼上「目标模块 + 最小 stub + 用例」。注意：一个 module 里一旦出现 `options`，
+  就不能在顶层再放 `_module` 之类的属性，`_module.args` 必须单独放一个 module。
 
 已实测可用的例子：
 
 ```nix
 {
   imports = [
-    (_: {
-      _module.args.osConfig = {
-        programs.umbriel.enable = true;
-      };
-    })
     ({ lib, ... }: {
-      options.xdg.configFile = lib.mkOption {
-        type = lib.types.attrsOf lib.types.anything;
-        default = { };
+      options.home.packages = lib.mkOption {
+        type = lib.types.listOf lib.types.anything;
+        default = [ ];
       };
-      options.services.polkit-gnome.enable = lib.mkEnableOption "polkit gnome";
     })
-    ./home/modules/gui/umbriel.nix
+    ./modules/home/language-sdk/nix.nix
     {
-      funkcia.hm.gui.umbriel.settings.general.autostart = [ "noctalia" ];
+      funkcia.hm.language-sdk.nix.enable = true;
     }
   ];
 }
@@ -180,6 +181,7 @@ harness 只注入 `pkgs` 和 `lib`，所以：
 
 - [ ] 至少两处复用才写 option；只有一处就直接写在设备/用户配置里。
 - [ ] 照着同类现有 module 的风格写（`options.` + `lib.mkIf cfg.enable`）。
-- [ ] `description` 是「是什么 + 关键限制 + `see <url>`」，细节写注释；给了 `example`。
+- [ ] `description` 是「是什么 + 关键限制 + `see <url>`」，细节写注释；给了
+      `example`。
 - [ ] 搜过现成的 option 与类型，没有再自己定义。
 - [ ] 用 `nu scripts/test-module/app.nu` 求值通过。

@@ -86,11 +86,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791807847,
-        "narHash": "sha256-DkxZWrU1qihYnekP6ONnIMW7BOD6AIa6yFhocxF4lw0=",
+        "lastModified": 1797681227,
+        "narHash": "sha256-y+HknEDsSIf9KEuRIj8VWmTC4/BUXs6ImJvjMpeocK0=",
         "owner": "Lhcfl",
         "repo": "filesystem-modules",
-        "rev": "34f302f78bbe3f85e1b1518dfe3735080197bc5c",
+        "rev": "d3672e51c0b6628d3fae44f22ad8615ca3a97484",
         "type": "github"
       },
       "original": {

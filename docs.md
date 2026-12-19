@@ -2,15 +2,30 @@
 <!-- by nix build .#funkcia-options-doc-md -o result-doc && install -m0644 result-doc docs.md -->
 <!-- NEVER EDIT this documentation -->
 # Flake Parts Modules
-## home\.\<name>\.config
+## home\.definitions
 
-Device-specific Home Manager configurations\. Each attribute name becomes a
-` homeConfigurations.<name> ` output
+Path to the home definitions directory\.
 
 
 
 *Type:*
-raw value
+absolute path
+
+*Declared by:*
+ - [/modules/parts/home\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/parts/home.nix)
+
+
+
+## home\.instances
+
+
+
+Standalone home-manager configurations for the funkcia flake\.
+
+
+
+*Type:*
+attribute set of value “x86_64-linux” (singular enum)
 
 
 
@@ -20,37 +35,44 @@ raw value
 { }
 ```
 
+*Declared by:*
+ - [/modules/parts/home\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/parts/home.nix)
+
+
+
+## home\.sharedModules
+
+
+
+Home manager modules shared across all home instances\. These are prepended to each
+instances’s module list\.
+
+
+
+*Type:*
+list of raw value
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
 
 
 *Example:*
 
 ```nix
-{
-  imports = [
-    ./devices/my-laptop/configuration.nix
-  ];
-}
+[
+  sops-nix.homeModules.sops
+]
 
 ```
 
 *Declared by:*
- - [/parts/home\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/parts/home.nix)
-
-
-
-## home\.\<name>\.system
-
-
-
-system of ‹name›
-
-
-
-*Type:*
-value “x86_64-linux” (singular enum)
-
-*Declared by:*
- - [/parts/home\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/parts/home.nix)
+ - [/modules/parts/home\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/parts/home.nix)
 
 
 
@@ -82,17 +104,17 @@ attribute set of raw value
 ```nix
 {
   my-laptop.imports = [
-    ./devices/my-laptop/configuration.nix
+    ./configs/nixos/my-laptop/configuration.nix
   ];
   my-server.imports = [
-    ./devices/my-server/configuration.nix
+    ./configs/nixos/my-server/configuration.nix
   ];
 }
 
 ```
 
 *Declared by:*
- - [/parts/nixos\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/parts/nixos.nix)
+ - [/modules/parts/nixos\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/parts/nixos.nix)
 
 
 
@@ -122,7 +144,6 @@ list of raw value
 
 ```nix
 [
-  ./home/home-manager.nix
   home-manager.nixosModules.home-manager
   sops-nix.nixosModules.sops
 ]
@@ -130,7 +151,7 @@ list of raw value
 ```
 
 *Declared by:*
- - [/parts/nixos\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/parts/nixos.nix)
+ - [/modules/parts/nixos\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/parts/nixos.nix)
 
 
 # NixOS Modules
@@ -152,39 +173,7 @@ toString (funkcia-utils.projectPath ./.)
 ```
 
 *Declared by:*
- - [/nixos/options\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/options.nix)
-
-
-
-## funkcia\.nix\.lix\.enable
-
-
-
-Whether to enable Lix, a fork of Nix\.
-
-
-
-*Type:*
-boolean
-
-
-
-*Default:*
-
-```nix
-false
-```
-
-
-
-*Example:*
-
-```nix
-true
-```
-
-*Declared by:*
- - [/nixos/nix\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nix.nix)
+ - [/modules/nixos/options\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/options.nix)
 
 
 
@@ -216,7 +205,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/default\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/default.nix)
+ - [/modules/nixos/DE/default\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/default.nix)
 
 
 
@@ -248,7 +237,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/components/gnome\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/components/gnome.nix)
+ - [/modules/nixos/DE/components/gnome\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/components/gnome.nix)
 
 
 
@@ -281,7 +270,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/components/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/components/noctalia.nix)
+ - [/modules/nixos/DE/components/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/components/noctalia.nix)
 
 
 
@@ -314,7 +303,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/compositor/hyprland\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/compositor/hyprland.nix)
+ - [/modules/nixos/DE/compositor/hyprland\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/compositor/hyprland.nix)
 
 
 
@@ -347,7 +336,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/compositor/niri\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/compositor/niri.nix)
+ - [/modules/nixos/DE/compositor/niri\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/compositor/niri.nix)
 
 
 
@@ -380,7 +369,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/compositor/umbriel\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/compositor/umbriel.nix)
+ - [/modules/nixos/DE/compositor/umbriel\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/compositor/umbriel.nix)
 
 
 
@@ -412,7 +401,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/displayManager/ly\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/displayManager/ly.nix)
+ - [/modules/nixos/DE/displayManager/ly\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/displayManager/ly.nix)
 
 
 
@@ -444,7 +433,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/displayManager/noctalia-greeter\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/displayManager/noctalia-greeter.nix)
+ - [/modules/nixos/DE/displayManager/noctalia-greeter\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/displayManager/noctalia-greeter.nix)
 
 
 
@@ -476,7 +465,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/displayManager/sddm.nix)
+ - [/modules/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/displayManager/sddm.nix)
 
 
 
@@ -511,7 +500,7 @@ JSON value
 ```
 
 *Declared by:*
- - [/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/displayManager/sddm.nix)
+ - [/modules/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/displayManager/sddm.nix)
 
 
 
@@ -535,7 +524,7 @@ string
 ```
 
 *Declared by:*
- - [/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/displayManager/sddm.nix)
+ - [/modules/nixos/DE/displayManager/sddm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/displayManager/sddm.nix)
 
 
 
@@ -551,7 +540,7 @@ is wayland
 boolean
 
 *Declared by:*
- - [/nixos/DE/default\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/default.nix)
+ - [/modules/nixos/DE/default\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/default.nix)
 
 
 
@@ -583,7 +572,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/settings/extra-fonts\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/extra-fonts.nix)
+ - [/modules/nixos/DE/settings/extra-fonts\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/extra-fonts.nix)
 
 
 
@@ -615,7 +604,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/keyring.nix)
+ - [/modules/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/keyring.nix)
 
 
 
@@ -655,7 +644,7 @@ attribute-tagged union with choices: gnome-keyring, oo7
 ```
 
 *Declared by:*
- - [/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/keyring.nix)
+ - [/modules/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/keyring.nix)
 
 
 
@@ -672,7 +661,7 @@ attribute-tagged union with choices: gnome-keyring, oo7
 submodule
 
 *Declared by:*
- - [/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/keyring.nix)
+ - [/modules/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/keyring.nix)
 
 
 
@@ -689,7 +678,7 @@ submodule
 submodule
 
 *Declared by:*
- - [/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/keyring.nix)
+ - [/modules/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/keyring.nix)
 
 
 
@@ -721,7 +710,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/DE/settings/keyring.nix)
+ - [/modules/nixos/DE/settings/keyring\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/DE/settings/keyring.nix)
 
 
 
@@ -753,7 +742,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/btrbk\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/btrbk.nix)
+ - [/modules/nixos/btrbk\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/btrbk.nix)
 
 
 
@@ -785,7 +774,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/configure-ip.nix)
+ - [/modules/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/configure-ip.nix)
 
 
 
@@ -801,7 +790,7 @@ match the device
 attribute set of (submodule)
 
 *Declared by:*
- - [/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/configure-ip.nix)
+ - [/modules/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/configure-ip.nix)
 
 
 
@@ -830,7 +819,7 @@ config.sops.placeholder."network/ens3/ipv4"
 ```
 
 *Declared by:*
- - [/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/configure-ip.nix)
+ - [/modules/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/configure-ip.nix)
 
 
 
@@ -859,7 +848,7 @@ config.sops.placeholder."network/ens3/ipv4"
 ```
 
 *Declared by:*
- - [/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/configure-ip.nix)
+ - [/modules/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/configure-ip.nix)
 
 
 
@@ -888,7 +877,7 @@ config.sops.placeholder."network/ens3/ipv4"
 ```
 
 *Declared by:*
- - [/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/configure-ip.nix)
+ - [/modules/nixos/configure-ip\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/configure-ip.nix)
 
 
 
@@ -904,7 +893,7 @@ config.sops.placeholder."network/ens3/ipv4"
 string
 
 *Declared by:*
- - [/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/domains.nix)
+ - [/modules/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/domains.nix)
 
 
 
@@ -920,7 +909,7 @@ string
 attribute set of (submodule)
 
 *Declared by:*
- - [/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/domains.nix)
+ - [/modules/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/domains.nix)
 
 
 
@@ -941,7 +930,7 @@ string
 ` <name>.<funkcia.os.domain.suffix> `
 
 *Declared by:*
- - [/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/domains.nix)
+ - [/modules/nixos/domains\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/domains.nix)
 
 
 
@@ -973,7 +962,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/fingerprint\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/fingerprint.nix)
+ - [/modules/nixos/fingerprint\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/fingerprint.nix)
 
 
 
@@ -1003,7 +992,7 @@ null
 ```
 
 *Declared by:*
- - [/nixos/fingerprint\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/fingerprint.nix)
+ - [/modules/nixos/fingerprint\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/fingerprint.nix)
 
 
 
@@ -1035,7 +1024,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/firewall/allow-cloudflare\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/firewall/allow-cloudflare.nix)
+ - [/modules/nixos/firewall/allow-cloudflare\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/firewall/allow-cloudflare.nix)
 
 
 
@@ -1062,7 +1051,7 @@ list of signed integer
 ```
 
 *Declared by:*
- - [/nixos/firewall/allow-cloudflare\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/firewall/allow-cloudflare.nix)
+ - [/modules/nixos/firewall/allow-cloudflare\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/firewall/allow-cloudflare.nix)
 
 
 
@@ -1094,7 +1083,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/flatpak.nix)
+ - [/modules/nixos/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/flatpak.nix)
 
 
 
@@ -1135,7 +1124,7 @@ null
 ```
 
 *Declared by:*
- - [/nixos/fonts\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/fonts.nix)
+ - [/modules/nixos/fonts\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/fonts.nix)
 
 
 
@@ -1167,7 +1156,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/incus.nix)
+ - [/modules/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/incus.nix)
 
 
 
@@ -1199,7 +1188,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/incus.nix)
+ - [/modules/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/incus.nix)
 
 
 
@@ -1223,7 +1212,7 @@ string
 ```
 
 *Declared by:*
- - [/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/incus.nix)
+ - [/modules/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/incus.nix)
 
 
 
@@ -1247,7 +1236,7 @@ attribute set of (JSON value)
 ```
 
 *Declared by:*
- - [/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/incus.nix)
+ - [/modules/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/incus.nix)
 
 
 
@@ -1279,7 +1268,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/incus.nix)
+ - [/modules/nixos/incus\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/incus.nix)
 
 
 
@@ -1314,7 +1303,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/modern-cli-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/modern-cli-tools.nix)
+ - [/modules/nixos/modern-cli-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/modern-cli-tools.nix)
 
 
 
@@ -1346,7 +1335,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/networking.nix)
+ - [/modules/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/networking.nix)
 
 
 
@@ -1370,7 +1359,7 @@ attribute set of string
 ```
 
 *Declared by:*
- - [/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/networking.nix)
+ - [/modules/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/networking.nix)
 
 
 
@@ -1412,7 +1401,7 @@ list of string
 ```
 
 *Declared by:*
- - [/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/networking.nix)
+ - [/modules/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/networking.nix)
 
 
 
@@ -1444,7 +1433,7 @@ null
 ```
 
 *Declared by:*
- - [/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/networking.nix)
+ - [/modules/nixos/networking\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/networking.nix)
 
 
 
@@ -1481,7 +1470,7 @@ attribute set of (submodule)
 ```
 
 *Declared by:*
- - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+ - [/modules/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nocow.nix)
 
 
 
@@ -1506,7 +1495,7 @@ one of “link”, “mount”
 ```
 
 *Declared by:*
- - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+ - [/modules/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nocow.nix)
 
 
 
@@ -1530,7 +1519,7 @@ string
 ```
 
 *Declared by:*
- - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+ - [/modules/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nocow.nix)
 
 
 
@@ -1558,7 +1547,7 @@ string
 ```
 
 *Declared by:*
- - [/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nocow.nix)
+ - [/modules/nixos/nocow\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nocow.nix)
 
 
 
@@ -1591,7 +1580,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nsn.nix)
+ - [/modules/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nsn.nix)
 
 
 
@@ -1618,7 +1607,7 @@ attribute set of raw value
 ```
 
 *Declared by:*
- - [/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nsn.nix)
+ - [/modules/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nsn.nix)
 
 
 
@@ -1634,7 +1623,7 @@ NAT 对外的 interface
 string
 
 *Declared by:*
- - [/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/nsn.nix)
+ - [/modules/nixos/nsn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/nsn.nix)
 
 
 
@@ -1666,7 +1655,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/cn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/cn.nix)
+ - [/modules/nixos/presets/cn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/cn.nix)
 
 
 
@@ -1698,7 +1687,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/container\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/container.nix)
+ - [/modules/nixos/presets/container\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/container.nix)
 
 
 
@@ -1730,7 +1719,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults.nix)
+ - [/modules/nixos/presets/defaults\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults.nix)
 
 
 
@@ -1762,7 +1751,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults/locale\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults/locale.nix)
+ - [/modules/nixos/presets/defaults/locale\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults/locale.nix)
 
 
 
@@ -1794,7 +1783,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults/security\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults/security.nix)
+ - [/modules/nixos/presets/defaults/security\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults/security.nix)
 
 
 
@@ -1826,7 +1815,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults/security\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults/security.nix)
+ - [/modules/nixos/presets/defaults/security\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults/security.nix)
 
 
 
@@ -1862,7 +1851,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults/terminfo\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults/terminfo.nix)
+ - [/modules/nixos/presets/defaults/terminfo\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults/terminfo.nix)
 
 
 
@@ -1894,7 +1883,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/defaults/terminfo\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/defaults/terminfo.nix)
+ - [/modules/nixos/presets/defaults/terminfo\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/defaults/terminfo.nix)
 
 
 
@@ -1926,7 +1915,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host.nix)
+ - [/modules/nixos/presets/host\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host.nix)
 
 
 
@@ -1958,7 +1947,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host/btrfs-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host/btrfs-tools.nix)
+ - [/modules/nixos/presets/host/btrfs-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host/btrfs-tools.nix)
 
 
 
@@ -1990,7 +1979,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host/programs\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host/programs.nix)
+ - [/modules/nixos/presets/host/programs\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host/programs.nix)
 
 
 
@@ -2022,7 +2011,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host/root\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host/root.nix)
+ - [/modules/nixos/presets/host/root\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host/root.nix)
 
 
 
@@ -2054,7 +2043,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host/services\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host/services.nix)
+ - [/modules/nixos/presets/host/services\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host/services.nix)
 
 
 
@@ -2086,7 +2075,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/host/shell\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/host/shell.nix)
+ - [/modules/nixos/presets/host/shell\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/host/shell.nix)
 
 
 
@@ -2118,7 +2107,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/laptop\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/laptop.nix)
+ - [/modules/nixos/presets/laptop\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/laptop.nix)
 
 
 
@@ -2142,7 +2131,7 @@ one of “power-profiles-daemon”, “tlp”
 ```
 
 *Declared by:*
- - [/nixos/presets/laptop\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/laptop.nix)
+ - [/modules/nixos/presets/laptop\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/laptop.nix)
 
 
 
@@ -2174,7 +2163,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/pc\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/pc.nix)
+ - [/modules/nixos/presets/pc\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/pc.nix)
 
 
 
@@ -2206,7 +2195,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/presets/server\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/presets/server.nix)
+ - [/modules/nixos/presets/server\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/presets/server.nix)
 
 
 
@@ -2279,7 +2268,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/secure-boot\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/secure-boot.nix)
+ - [/modules/nixos/secure-boot\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/secure-boot.nix)
 
 
 
@@ -2311,7 +2300,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/sops\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/sops.nix)
+ - [/modules/nixos/sops\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/sops.nix)
 
 
 
@@ -2343,7 +2332,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/system\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/system.nix)
+ - [/modules/nixos/system\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/system.nix)
 
 
 
@@ -2377,7 +2366,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/system\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/system.nix)
+ - [/modules/nixos/system\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/system.nix)
 
 
 
@@ -2411,7 +2400,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/tpm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/tpm.nix)
+ - [/modules/nixos/tpm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/tpm.nix)
 
 
 
@@ -2443,7 +2432,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/tpm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/tpm.nix)
+ - [/modules/nixos/tpm\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/tpm.nix)
 
 
 
@@ -2459,7 +2448,7 @@ true
 attribute set of (submodule)
 
 *Declared by:*
- - [/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/user.nix)
+ - [/modules/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/user.nix)
 
 
 
@@ -2491,7 +2480,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/user.nix)
+ - [/modules/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/user.nix)
 
 
 
@@ -2523,7 +2512,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/user.nix)
+ - [/modules/nixos/user\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/user.nix)
 
 
 
@@ -2555,7 +2544,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/winslow-cloud.nix)
+ - [/modules/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/winslow-cloud.nix)
 
 
 
@@ -2587,7 +2576,7 @@ true
 ```
 
 *Declared by:*
- - [/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/winslow-cloud.nix)
+ - [/modules/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/winslow-cloud.nix)
 
 
 
@@ -2617,7 +2606,7 @@ string
 ```
 
 *Declared by:*
- - [/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/nixos/winslow-cloud.nix)
+ - [/modules/nixos/winslow-cloud\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/nixos/winslow-cloud.nix)
 
 
 # Home Manager Modules
@@ -2647,7 +2636,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/agents.nix)
+ - [/modules/home/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/agents.nix)
 
 
 
@@ -2671,7 +2660,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/agents.nix)
+ - [/modules/home/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/agents.nix)
 
 
 
@@ -2695,7 +2684,7 @@ strings concatenated with “\\n”
 ```
 
 *Declared by:*
- - [/home/modules/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/agents.nix)
+ - [/modules/home/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/agents.nix)
 
 
 
@@ -2719,7 +2708,7 @@ null
 ```
 
 *Declared by:*
- - [/home/modules/avatar\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/avatar.nix)
+ - [/modules/home/avatar\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/avatar.nix)
 
 
 
@@ -2752,7 +2741,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/flatpak.nix)
+ - [/modules/home/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/flatpak.nix)
 
 
 
@@ -2786,7 +2775,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/flatpak.nix)
+ - [/modules/home/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/flatpak.nix)
 
 
 
@@ -2825,7 +2814,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/flatpak.nix)
+ - [/modules/home/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/flatpak.nix)
 
 
 
@@ -2866,7 +2855,7 @@ attribute set of (JSON value)
 ```
 
 *Declared by:*
- - [/home/modules/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/flatpak.nix)
+ - [/modules/home/flatpak\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/flatpak.nix)
 
 
 
@@ -2898,7 +2887,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/gui\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/gui.nix)
+ - [/modules/home/gui/gui\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/gui.nix)
 
 
 
@@ -2930,7 +2919,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/components/gnome\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/components/gnome.nix)
+ - [/modules/home/gui/components/gnome\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/components/gnome.nix)
 
 
 
@@ -2962,7 +2951,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/components/kde\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/components/kde.nix)
+ - [/modules/home/gui/components/kde\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/components/kde.nix)
 
 
 
@@ -2994,7 +2983,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/libreoffice\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/libreoffice.nix)
+ - [/modules/home/gui/libreoffice\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/libreoffice.nix)
 
 
 
@@ -3026,7 +3015,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia.nix)
+ - [/modules/home/gui/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia.nix)
 
 
 
@@ -3050,7 +3039,7 @@ attribute set of (submodule)
 ```
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3066,7 +3055,7 @@ bar 中间段的组件
 list of (open submodule of attribute set of (TOML value))
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3082,7 +3071,7 @@ widget 的类型，例如 ` launcher `, ` tray ` 等
 string
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3098,7 +3087,7 @@ bar 末尾段的组件
 list of (open submodule of attribute set of (TOML value))
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3114,7 +3103,7 @@ widget 的类型，例如 ` launcher `, ` tray ` 等
 string
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3130,7 +3119,7 @@ bar 的设置
 TOML value
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3146,7 +3135,7 @@ bar 前段的组件
 list of (open submodule of attribute set of (TOML value))
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3162,7 +3151,7 @@ widget 的类型，例如 ` launcher `, ` tray ` 等
 string
 
 *Declared by:*
- - [/home/modules/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia/bars.nix)
+ - [/modules/home/gui/noctalia/bars\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia/bars.nix)
 
 
 
@@ -3212,7 +3201,7 @@ TOML value
 ```
 
 *Declared by:*
- - [/home/modules/gui/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/noctalia.nix)
+ - [/modules/home/gui/noctalia\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/noctalia.nix)
 
 
 
@@ -3244,7 +3233,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/v2rayn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/v2rayn.nix)
+ - [/modules/home/gui/v2rayn\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/v2rayn.nix)
 
 
 
@@ -3276,7 +3265,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/vicinae.nix)
+ - [/modules/home/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/vicinae.nix)
 
 
 
@@ -3300,7 +3289,7 @@ JSON value
 ```
 
 *Declared by:*
- - [/home/modules/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/vicinae.nix)
+ - [/modules/home/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/vicinae.nix)
 
 
 
@@ -3332,7 +3321,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/vicinae.nix)
+ - [/modules/home/gui/vicinae\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/vicinae.nix)
 
 
 
@@ -3364,7 +3353,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/zen-browser\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/zen-browser.nix)
+ - [/modules/home/gui/zen-browser\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/zen-browser.nix)
 
 
 
@@ -3396,7 +3385,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/gui/zen-browser\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/gui/zen-browser.nix)
+ - [/modules/home/gui/zen-browser\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/gui/zen-browser.nix)
 
 
 
@@ -3428,7 +3417,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/cpp\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/cpp.nix)
+ - [/modules/home/language-sdk/cpp\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/cpp.nix)
 
 
 
@@ -3460,7 +3449,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/javascript.nix)
+ - [/modules/home/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/javascript.nix)
 
 
 
@@ -3492,7 +3481,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/javascript.nix)
+ - [/modules/home/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/javascript.nix)
 
 
 
@@ -3524,7 +3513,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/javascript.nix)
+ - [/modules/home/language-sdk/javascript\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/javascript.nix)
 
 
 
@@ -3556,7 +3545,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/nix\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/nix.nix)
+ - [/modules/home/language-sdk/nix\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/nix.nix)
 
 
 
@@ -3588,7 +3577,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/language-sdk/python\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/language-sdk/python.nix)
+ - [/modules/home/language-sdk/python\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/language-sdk/python.nix)
 
 
 
@@ -3612,7 +3601,7 @@ attribute set of (JSON value)
 ```
 
 *Declared by:*
- - [/home/modules/merge-files\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/merge-files.nix)
+ - [/modules/home/merge-files\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/merge-files.nix)
 
 
 
@@ -3654,7 +3643,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/modern-cli-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/modern-cli-tools.nix)
+ - [/modules/home/modern-cli-tools\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/modern-cli-tools.nix)
 
 
 
@@ -3686,7 +3675,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/dsh.nix)
+ - [/modules/home/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/dsh.nix)
 
 
 
@@ -3720,7 +3709,7 @@ list of (string or absolute path)
 ```
 
 *Declared by:*
- - [/home/modules/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/dsh.nix)
+ - [/modules/home/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/dsh.nix)
 
 
 
@@ -3753,7 +3742,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/dsh.nix)
+ - [/modules/home/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/dsh.nix)
 
 
 
@@ -3785,7 +3774,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/dsh.nix)
+ - [/modules/home/programs/dsh\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/dsh.nix)
 
 
 
@@ -3817,7 +3806,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3833,7 +3822,7 @@ auth keys for pi
 attribute set of (submodule)
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3849,7 +3838,7 @@ API key 的实际存储位置。可以是 sops 的路径。
 string
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3865,7 +3854,7 @@ auth type
 value “api_key” (singular enum)
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3881,7 +3870,7 @@ pi settings\.json content (merged into ~/\.pi/agent/settings\.json)
 open submodule of attribute set of (JSON value)
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3905,7 +3894,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/programs/pi.nix)
+ - [/modules/home/programs/pi\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/programs/pi.nix)
 
 
 
@@ -3937,7 +3926,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/ricing/transparency.nix)
+ - [/modules/home/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/ricing/transparency.nix)
 
 
 
@@ -3969,7 +3958,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/ricing/transparency.nix)
+ - [/modules/home/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/ricing/transparency.nix)
 
 
 
@@ -3993,7 +3982,7 @@ floating point number
 ```
 
 *Declared by:*
- - [/home/modules/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/ricing/transparency.nix)
+ - [/modules/home/ricing/transparency\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/ricing/transparency.nix)
 
 
 
@@ -4025,7 +4014,7 @@ true
 ```
 
 *Declared by:*
- - [/home/modules/wine\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/wine.nix)
+ - [/modules/home/wine\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/wine.nix)
 
 
 
@@ -4055,7 +4044,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4150,7 +4139,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4181,7 +4170,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4213,7 +4202,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4240,7 +4229,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4289,7 +4278,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4314,7 +4303,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4341,7 +4330,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4374,7 +4363,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4442,7 +4431,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4476,7 +4465,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4506,7 +4495,7 @@ list of string
 ```
 
 *Declared by:*
- - [/home/modules/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/mime/defaultApplications.nix)
+ - [/modules/home/mime/defaultApplications\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/mime/defaultApplications.nix)
 
 
 
@@ -4531,7 +4520,7 @@ toString (osConfig.funkcia.install-dir or (funkcia-utils.projectPath ./.))
 ```
 
 *Declared by:*
- - [/home/modules/options\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/modules/options.nix)
+ - [/modules/home/options\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/modules/home/options.nix)
 
 
 # User Modules for linca
@@ -4562,7 +4551,40 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/agents.nix)
+ - [/configs/home/linca/modules/agents\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/agents.nix)
+
+
+
+## linca\.agents\.pi\.enable
+
+
+
+Whether to enable enable pi agent
+\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+config.linca.agents.enable
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [/configs/home/linca/programs/pi-coding-agent\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/programs/pi-coding-agent.nix)
 
 
 
@@ -4595,7 +4617,7 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/gpg\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/gpg.nix)
+ - [/configs/home/linca/modules/gpg\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/gpg.nix)
 
 
 
@@ -4627,7 +4649,7 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/play\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/play.nix)
+ - [/configs/home/linca/modules/play\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/play.nix)
 
 
 
@@ -4659,7 +4681,7 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/rclone\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/rclone.nix)
+ - [/configs/home/linca/modules/rclone\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/rclone.nix)
 
 
 
@@ -4691,7 +4713,7 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/sops\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/sops.nix)
+ - [/configs/home/linca/modules/sops\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/sops.nix)
 
 
 
@@ -4723,7 +4745,7 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/tex\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/tex.nix)
+ - [/configs/home/linca/modules/tex\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/tex.nix)
 
 
 
@@ -4755,6 +4777,6 @@ true
 ```
 
 *Declared by:*
- - [/home/linca/modules/work\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/home/linca/modules/work.nix)
+ - [/configs/home/linca/modules/work\.nix](https://github.com/Lhcfl/nixos-cfg/blob/main/configs/home/linca/modules/work.nix)
 
 
