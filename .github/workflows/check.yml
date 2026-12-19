@@ -11,4 +11,4 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
       # eval only, not build
-      - run: nix flake show
+      - run: nix flake check --no-build
