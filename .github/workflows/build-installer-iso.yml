@@ -24,16 +24,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      # ISO 的 system closure 较大，默认 runner 磁盘往往不够，先清理腾空间。
-      - name: Free up disk space
-        uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          tool-cache: false
-          swap-storage: false
-
       - uses: actions/checkout@v7
 
+      # 必须在安装 Nix 之前运行：清理 runner 并把 /nix 挂载成压缩 Btrfs 卷。
+      - uses: wimpysworld/nothing-but-nix@v12
+
       - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            build-dir = /nix/build
 
       # 只用 cachix 做 substituter（只读）。不传 authToken，因此不会把本次
       # 构建出的 store path push 上去——避免 ~3G 的 ISO 占用缓存配额。
