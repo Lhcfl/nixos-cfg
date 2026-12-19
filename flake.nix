@@ -154,5 +154,7 @@
     nur.url = "github:nix-community/NUR";
     nur.inputs.nixpkgs.follows = "nixpkgs";
     nur.inputs.flake-parts.follows = "flake-parts";
+
+    crychic.url = "github:crychic-dev/crychic";
   };
 }

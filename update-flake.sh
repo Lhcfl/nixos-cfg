@@ -19,4 +19,5 @@ exec nix flake update \
     yazi-everforest-medium \
     zen-browser \
     nur \
+    crychic \
     # rust-overlay \

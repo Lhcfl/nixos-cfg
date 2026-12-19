@@ -11,7 +11,10 @@
       ./services
       ./users
     ]
-    ++ [ ./fonts.nix ];
+    ++ [
+      ./fonts.nix
+      ./crychic.nix
+    ];
 
   networking.hostName = "legion-82tf"; # Define your hostname
 
