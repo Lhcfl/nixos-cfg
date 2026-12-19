@@ -34,7 +34,9 @@ in
 
     instances = lib.mkOption {
       description = ''
-        Standalone home-manager configurations for the funkcia flake.
+        Standalone home-manager configurations for the funkcia flake. Each
+        attribute name becomes a `homeConfigurations.<name>` output, with a
+        corresponding `checks.<system>.<name>_activationPackage` check.
       '';
 
       type = lib.types.attrsOf (
@@ -67,4 +69,18 @@ in
       };
     }
   );
+
+  config.flake.checks = lib.pipe this.config.instances [
+    lib.attrsToList
+    (lib.groupBy ({ value, ... }: value))
+    (lib.mapAttrs (
+      _: instances:
+      lib.listToAttrs (
+        map (instance: {
+          name = "${instance.name}_activationPackage";
+          value = self.homeConfigurations.${instance.name}.activationPackage;
+        }) instances
+      )
+    ))
+  ];
 }
