@@ -1,9 +1,5 @@
 # manix
-/result
-/result-*
-
+/result*
 node_modules
-
 *.qcow2
-
 .pi/tasks
