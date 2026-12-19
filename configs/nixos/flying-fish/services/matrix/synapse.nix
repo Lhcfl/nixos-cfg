@@ -147,6 +147,19 @@ in
     enable = true;
     # Synapse 要求数据库 collation 为 'C'
     initdbArgs = [ "--locale=C" ];
+    # 针对 3.8Gi 内存宿主机（同时运行 bun / linquebot_rs / synapse）的保守基线：
+    # 留出足够页缓存与常驻业务空间，避免 Swap 进一步膨胀
+    settings = {
+      shared_buffers = "512MB";
+      effective_cache_size = "1536MB";
+      work_mem = "8MB";
+      maintenance_work_mem = "128MB";
+      checkpoint_completion_target = 0.9;
+      wal_buffers = "16MB";
+      random_page_cost = 1.1;
+      effective_io_concurrency = 200;
+      max_connections = 150;
+    };
     ensureDatabases = [ "matrix-synapse" ];
     ensureUsers = [
       {
@@ -207,6 +220,9 @@ in
 
           extraConfig = ''
             proxy_http_version 1.1;
+            proxy_buffering off;
+            proxy_read_timeout 120s;
+            proxy_send_timeout 120s;
             client_max_body_size 50M;
           '';
         };

@@ -43,6 +43,7 @@
         sops.secrets.zai-cn-api-key = { };
         sops.secrets.mimo-api-key = { };
         sops.secrets.command-code-api-key = { };
+        sops.secrets.neonapi-api-key = { };
 
         funkcia.hm.programs.pi.auth = {
           deepseek = {
@@ -60,6 +61,10 @@
           command-code = {
             type = "api_key";
             key-path = config.sops.secrets."command-code-api-key".path;
+          };
+          neonapi = {
+            type = "api_key";
+            key-path = config.sops.secrets."neonapi-api-key".path;
           };
         };
       })
