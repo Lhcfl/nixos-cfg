@@ -31,6 +31,10 @@
       components.noctalia.enable = true;
     };
 
+    funkcia.os.presets.pc = {
+      agents.enable = true;
+    };
+
     # 使用 network manager
     networking.networkmanager.enable = true;
 

@@ -31,6 +31,7 @@
   home.packages = with pkgs; [
     ruby
     libwebp # cwebp / dwebp / gif2webp 等图片转换工具
+    stamp
   ];
 
   programs.ssh.settings = {
