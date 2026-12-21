@@ -13,6 +13,10 @@ in
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
       tessera.settings = {
+        general.autostart = [
+          "systemctl --user set-environment XDG_SESSION_CLASS=user"
+        ];
+
         appearance = {
           prefer_no_csd = true;
           border_width = 2;
