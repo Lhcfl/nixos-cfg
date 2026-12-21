@@ -18,6 +18,7 @@
       javascript.enable = true;
       nix.enable = true;
       python.enable = true;
+      go.enable = true;
     };
   };
 
