@@ -26,64 +26,73 @@
     extraModulePackages = [ ];
   };
 
-  fileSystems = {
-    "/" = {
-      device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
-      fsType = "btrfs";
-      options = [
-        "subvol=@"
-        "compress=zstd:3"
-      ];
+  fileSystems =
+    let
+      btrfs-device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
+    in
+    {
+      "/media/btrfs-root" = {
+        device = btrfs-device;
+        fsType = "btrfs";
+        options = [ "compress=zstd:3" ];
+      };
+      "/" = {
+        device = btrfs-device;
+        fsType = "btrfs";
+        options = [
+          "subvol=@"
+          "compress=zstd:3"
+        ];
+      };
+      "/home" = {
+        device = btrfs-device;
+        fsType = "btrfs";
+        options = [
+          "subvol=@home"
+          "compress=zstd:3"
+        ];
+      };
+      "/home/linca/.cache" = {
+        device = btrfs-device;
+        fsType = "btrfs";
+        options = [
+          "subvol=@linca-cache"
+          "compress=zstd:3"
+        ];
+      };
+      "/home/linca/.local/nocow" = {
+        device = btrfs-device;
+        fsType = "btrfs";
+        options = [ "subvol=@linca-nocow" ];
+      };
+      "/boot" = {
+        device = "/dev/disk/by-uuid/7E2C-2BF1";
+        fsType = "vfat";
+        options = [
+          "fmask=0022"
+          "dmask=0022"
+        ];
+      };
+      "/media/c" = {
+        device = "/dev/disk/by-label/Windows";
+        fsType = "ntfs3";
+        options = [ "ro" ];
+      };
+      "/media/d" = {
+        device = "/dev/disk/by-label/Data";
+        fsType = "ntfs3";
+        options = [ "ro" ];
+      };
+      "/media/share" = {
+        device = "/dev/disk/by-label/shared-data";
+        fsType = "exfat";
+        options = [
+          "gid=${toString config.users.groups.wheel.gid}"
+          "dmask=002"
+          "fmask=113"
+        ];
+      };
     };
-    "/home" = {
-      device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
-      fsType = "btrfs";
-      options = [
-        "subvol=@home"
-        "compress=zstd:3"
-      ];
-    };
-    "/home/linca/.cache" = {
-      device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
-      fsType = "btrfs";
-      options = [
-        "subvol=@linca-cache"
-        "compress=zstd:3"
-      ];
-    };
-    "/home/linca/.local/nocow" = {
-      device = "/dev/disk/by-uuid/353db29e-70df-4f30-ab7f-33bfc094112b";
-      fsType = "btrfs";
-      options = [ "subvol=@linca-nocow" ];
-    };
-    "/boot" = {
-      device = "/dev/disk/by-uuid/7E2C-2BF1";
-      fsType = "vfat";
-      options = [
-        "fmask=0022"
-        "dmask=0022"
-      ];
-    };
-    "/media/c" = {
-      device = "/dev/disk/by-label/Windows";
-      fsType = "ntfs3";
-      options = [ "ro" ];
-    };
-    "/media/d" = {
-      device = "/dev/disk/by-label/Data";
-      fsType = "ntfs3";
-      options = [ "ro" ];
-    };
-    "/media/share" = {
-      device = "/dev/disk/by-label/shared-data";
-      fsType = "exfat";
-      options = [
-        "gid=${toString config.users.groups.wheel.gid}"
-        "dmask=002"
-        "fmask=113"
-      ];
-    };
-  };
 
   swapDevices = [
     { device = "/dev/disk/by-uuid/8d199324-a195-4f75-98c4-5e9f4e57f4ca"; }
