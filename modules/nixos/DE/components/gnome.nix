@@ -23,6 +23,7 @@
       gnome-themes-extra
       gnome-video-effects
       morewaita-icon-theme
+      gnome-online-accounts-gtk
     ];
   };
 }
