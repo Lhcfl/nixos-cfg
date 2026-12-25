@@ -36,6 +36,10 @@
 
         # bash 工具未给出 timeout 时注入默认 3 秒，并在被它杀掉后提醒 agent。
         home.file.".pi/agent/extensions/bash-timeout.ts".source = ../assets/pi-bash-timeout.ts;
+
+        home.file.".pi/agent/APPEND_SYSTEM.md".text = ''
+          在执行任何命令前，总是一句话简要总结当前上下文，和当前命令的目的，然后继续执行
+        '';
       }
 
       (lib.mkIf config.linca.sops.enable {
