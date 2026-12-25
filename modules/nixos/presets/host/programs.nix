@@ -43,6 +43,7 @@
       zip
       unzip
       unar
+      _7zz
 
       htop
       openssl

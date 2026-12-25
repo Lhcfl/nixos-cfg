@@ -1,4 +1,5 @@
 { pkgs, ... }: {
+  funkcia.os.presets.host.programs.enable = true;
 
   programs = {
     fish.enable = true;
@@ -12,24 +13,11 @@
 
   # 需要的话在这里加 live 环境里的包 / 用户
   environment.systemPackages = with pkgs; [
-    # 压缩文件
-    zip
-    unzip
-    unar
-
-    # 各种工具
-    wget
-    bun
-    htop
-    openssl
-    jq
-    funkcia.run0-gui
-
     # gui helper
     alacritty
     qdiskinfo
     gparted
-
+    kdePackages.partitionmanager
     # 添加 coding agent 方便调试
     pi-coding-agent
   ];
