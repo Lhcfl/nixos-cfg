@@ -1,5 +1,6 @@
-{ pkgs, ... }: {
+{ lib, pkgs, ... }: {
   funkcia.os.presets.host.programs.enable = true;
+  programs.ssh.startAgent = lib.mkForce false;
 
   programs = {
     fish.enable = true;
