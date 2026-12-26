@@ -6,8 +6,6 @@
     networkmanager.enable = true;
   };
 
-  programs.clash-verge.enable = true;
-
   environment.systemPackages = with pkgs; [
     xray
     v2ray
