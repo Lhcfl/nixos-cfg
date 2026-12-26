@@ -2,7 +2,6 @@
   this,
   pkgs,
   lib,
-  config,
   ...
 }:
 {
@@ -62,10 +61,8 @@
           # 衬线字体（类纸阅读 / PDF / 电子书）
           source-serif
           source-serif-pro
-          literata # Google Play Books 的阅读字体，电子书正文长读首选
           charis # 基于 Bitstream Charter，小字号/低分辨率下依然清晰
           eb-garamond # Garamond 复刻，纸张感最强，适合大字号的纯阅读
-          libertinus # Linux Libertine 后继，学术正文与数学符号覆盖好
         ];
 
         fonts.fontconfig.defaultFonts.serif = lib.mkBefore [ "Source Serif 4" ];
@@ -77,12 +74,11 @@
           # 界面字体（现代无衬线，UI 观感优先）
           inter # Rasmus Andersson 设计，Figma / GitHub 等大量 UI 在用
           inter-nerdfont # 带 Nerd Fonts 图标补丁的 Inter
-          geist-font # Vercel 的 Geist Sans / Geist Mono
-          figtree # 几何风格，字重齐全
           work-sans # 偏人文的 grotesque，正文可读性好
           nunito # Google 字体，圆润的无衬线体
           open-sans
           ubuntu-sans
+          google-fonts
         ];
 
         fonts.fontconfig.defaultFonts.sansSerif = lib.mkBefore [ "Open Sans" ];
