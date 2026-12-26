@@ -77,6 +77,9 @@
     # 用于在系统无法启动的时候更好的 tty
     services.kmscon.enable = true;
 
+    # 越来越多程序打包成 appimage。
+    programs.appimage.enable = true;
+
     environment.systemPackages = with pkgs; [
       xdg-user-dirs
     ];
