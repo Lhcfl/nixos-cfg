@@ -86,7 +86,10 @@
 
 { lib, ... }:
 {
-  nixpkgs.overlays = [
+  # `lib.mkAfter` 保证本 overlay（QQ 的 symlinkJoin wrapper）在其它 overlay
+  # （例如 fixes/nixpkgs-build-regressions.nix 里的 qq nettle_3 修复）之后执行，
+  # 使 `prev.qq` 已经是修复版，wrapper 包住的就是修复后的 qq。
+  nixpkgs.overlays = lib.mkAfter [
     (
       final: prev:
       let

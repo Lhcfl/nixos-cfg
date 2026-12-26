@@ -42,7 +42,7 @@
       # 压缩文件
       zip
       unzip
-      unar
+      # unar
       _7zz
 
       htop

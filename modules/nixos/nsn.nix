@@ -65,6 +65,7 @@
                 imports = [
                   self.nixosModules.default
                   self.nixosModules.nixConfig
+                  self.nixosModules.fixes
                 ];
 
                 config = {

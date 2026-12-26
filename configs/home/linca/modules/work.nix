@@ -22,7 +22,8 @@ in
       tree-sitter
       vscode-json-languageserver
       tombi # toml LSP
-      devenv
+      # TODO FIX BUILD FAILURE
+      # devenv
       ast-grep
       typst
       poppler-utils

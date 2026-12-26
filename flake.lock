@@ -66,15 +66,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798256216,
-        "narHash": "sha256-II9hEASxSloN61IW1A44RMWVC5k7mHvLFBFG+nrGPsI=",
+        "lastModified": 1798259551,
+        "narHash": "sha256-1zQwmU2hL1V4E4pdX1bnISEgHodq72P35RQw5peuv4c=",
         "owner": "crychic-dev",
         "repo": "crychic",
-        "rev": "8a69d0d85126ede8501b89272665cff56ed91f67",
+        "rev": "60b6f50f776874926e833c45f2a3ef376f788720",
         "type": "github"
       },
       "original": {
         "owner": "crychic-dev",
+        "ref": "canary",
         "repo": "crychic",
         "type": "github"
       }
