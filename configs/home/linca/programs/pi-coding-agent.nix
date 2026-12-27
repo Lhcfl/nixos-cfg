@@ -31,6 +31,7 @@
             "npm:pi-commandcode-provider"
             "npm:pi-token-speed"
             "npm:pi-better-render"
+            "npm:pi-extension-watchdog"
           ];
         };
 

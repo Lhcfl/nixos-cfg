@@ -79,6 +79,7 @@
 
     # 越来越多程序打包成 appimage。
     programs.appimage.enable = true;
+    programs.appimage.binfmt = true;
 
     environment.systemPackages = with pkgs; [
       xdg-user-dirs
