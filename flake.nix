@@ -156,5 +156,7 @@
     nur.inputs.flake-parts.follows = "flake-parts";
 
     crychic.url = "github:crychic-dev/crychic/canary";
+
+    iets.url = "github:numtide/iets";
   };
 }
