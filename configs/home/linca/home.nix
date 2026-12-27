@@ -28,7 +28,7 @@
 
     sessionVariables = {
       EDITOR = "hx";
-      VISUAL = "nvim";
+      VISUAL = "hx";
     };
 
     shell.enableShellIntegration = true;

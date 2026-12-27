@@ -4,27 +4,10 @@
   '';
 
   outputs =
-    inputs@{
-      self,
-      flake-parts,
-      nixpkgs,
-      lanzaboote,
-      home-manager,
-      sops-nix,
-      disko,
-      misskey-media-proxy,
-      nixos-hardware,
-      filesystem-modules,
-      nix-index-database,
-      plum-nix,
-      flake-cloudreve,
-      llm-agents,
-      tessera,
-      ...
-    }:
+    inputs:
     let
-      inherit (nixpkgs) lib;
-      inherit (filesystem-modules) mkModule;
+      inherit (inputs.nixpkgs) lib;
+      inherit (inputs.filesystem-modules) mkModule;
 
       NAME = "funkcia";
 
@@ -100,9 +83,6 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    #nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
-    #nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs";
 
     yazi-everforest-medium.url = "github:Chromium-3-Oxide/everforest-medium.yazi";
     yazi-everforest-medium.flake = false;
