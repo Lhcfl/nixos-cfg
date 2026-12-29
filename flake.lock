@@ -81,11 +81,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798371171,
-        "narHash": "sha256-4l8QnRLJTkchgJ/R6ktGR4Rtgo5l3Q1p5bqNNUJGB6Q=",
+        "lastModified": 1798514385,
+        "narHash": "sha256-pzoGUDHmFcjuZqSNpAld8619Gl4RwkSfo39j1ujmEqE=",
         "owner": "crychic-dev",
         "repo": "crychic",
-        "rev": "28aa3a52dd9bade1feddd32c982d8cf70bbff715",
+        "rev": "3c6048059a3b4c5dd5b614c8c21d0d3956717db9",
         "type": "github"
       },
       "original": {
@@ -609,11 +609,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798347578,
-        "narHash": "sha256-SmWsjIw5X8bIuCO4aDBY2Rrjbum2RfYK7Tx3xJTszzA=",
+        "lastModified": 1798525183,
+        "narHash": "sha256-m/VEOOfiVH7kNabGYqO0LmkmQPJtMa3hgZPFriMbWcs=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "b9f3a08b3f657950e43719461724885e62c7d8d2",
+        "rev": "f62b5823100d1270036923c930c524c70f4dfa1c",
         "type": "github"
       },
       "original": {
@@ -709,7 +709,6 @@
         "shell-auto-pi": "shell-auto-pi",
         "sops-nix": "sops-nix",
         "tessera": "tessera",
-        "yazi-everforest-medium": "yazi-everforest-medium",
         "zen-browser": "zen-browser"
       }
     },
@@ -892,22 +891,6 @@
       "original": {
         "owner": "Lhcfl",
         "repo": "tessera",
-        "type": "github"
-      }
-    },
-    "yazi-everforest-medium": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779665896,
-        "narHash": "sha256-2Fx7+xnSsc+aVHBZUtLtVUDEzb1y8BcPBASciKk8x7o=",
-        "owner": "Chromium-3-Oxide",
-        "repo": "everforest-medium.yazi",
-        "rev": "e1ead7b5a3bfc8eb572fd269a369775842752705",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Chromium-3-Oxide",
-        "repo": "everforest-medium.yazi",
         "type": "github"
       }
     },

@@ -112,7 +112,7 @@ else
   run0_args+=("--chdir=~")
 fi
 
-echo "warning: you're using pkexec, which is replaced by run0-pkexec-wrapper"
+echo "warning: you're using pkexec, which is replaced by run0-pkexec-wrapper" >&2
 
 if [ "$#" -gt 0 ]; then
   exec run0 "${run0_args[@]}" -- "$@"

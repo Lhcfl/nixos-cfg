@@ -16,7 +16,6 @@ exec nix flake update \
     plum-nix \
     shell-auto-pi \
     sops-nix \
-    yazi-everforest-medium \
     zen-browser \
     nur \
     crychic \

@@ -49,7 +49,7 @@
   # Whether the installation process is allowed to modify EFI boot variables.
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.tmp.useTmpfs = true;
+  boot.tmp.useZram = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

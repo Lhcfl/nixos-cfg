@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ pkgs, ... }:
 {
   programs.yazi = {
     enable = true;
@@ -11,7 +11,7 @@
     };
 
     flavors = {
-      everforest-medium = inputs.yazi-everforest-medium;
+      everforest-medium = pkgs.nur.repos.Lhcfl.yazi-everforest-medium;
     };
   };
 }
