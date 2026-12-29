@@ -52,6 +52,13 @@ in
 
   services.matrix-synapse = {
     enable = true;
+
+    plugins = with config.services.matrix-synapse.package.plugins; [
+      (matrix-synapse-s3-storage-provider.overrideAttrs (_: {
+        dontCheckPythonMetadata = true;
+      }))
+    ];
+
     settings = {
       server_name = domain;
 
