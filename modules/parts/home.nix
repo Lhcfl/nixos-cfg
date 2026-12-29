@@ -61,6 +61,7 @@ in
         self.homeModules.shared
         # 补充 nixConfig
         self.homeModules.nixConfig
+        self.homeModules.nur
         (this.config.definitions + /${name}/home.nix)
       ];
 
