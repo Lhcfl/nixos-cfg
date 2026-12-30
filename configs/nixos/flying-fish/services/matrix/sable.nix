@@ -28,7 +28,7 @@ let
 
   sable = pkgs.symlinkJoin {
     name = "sable-configured";
-    paths = [ pkgs.nur.repos.linyinfeng.sable-web ];
+    paths = [ pkgs.sable-next ];
 
     buildInputs = with pkgs; [
       nushell

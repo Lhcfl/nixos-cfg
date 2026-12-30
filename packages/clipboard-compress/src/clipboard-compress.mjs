@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Compress an image currently on the Wayland clipboard to WebP with cwebp
-// and copy the compressed result back to the clipboard.
+// and copy a text/uri-list pointing at the compressed file to the clipboard.
 //
 // Usage:
 //   clipboard-compress [-q <quality>] [--keep] [--quiet]
@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_QUALITY = 60;
 const OUT_DIR = "/tmp/compressed";
@@ -121,7 +122,8 @@ function main() {
     console.log(
       `Usage: clipboard-compress [-q <quality>] [--keep] [--quiet] [--stdin]\n\n` +
         `Read an image from the clipboard, compress it with cwebp into\n` +
-        `${OUT_DIR}/<timestamp>.webp, then copy the result back to the clipboard.\n\n` +
+        `${OUT_DIR}/<timestamp>.webp, then copy its file URI to the clipboard\n` +
+        `as text/uri-list.\n\n` +
         `Options:\n` +
         `  -q, --quality <0-100>  cwebp lossy quality (default ${DEFAULT_QUALITY})\n` +
         `  --keep                 Write the file but do not modify the clipboard\n` +
@@ -199,7 +201,6 @@ function main() {
     return fail(`cwebp failed: ${stderr}`);
   }
 
-  const outBuf = readFileSync(outPath);
   const outSize = statSync(outPath).size;
 
   const summary = `${type} (${humanSize(input.length)}) → WebP (${humanSize(outSize)}, q=${opts.quality})`;
@@ -214,12 +215,13 @@ function main() {
       notify("图像压缩完成（未变小）", `${summary}；剪贴板保持不变`);
       return 0;
     }
-    const cop = run("wl-copy", ["--type", "image/webp"], outBuf);
+    const uriList = `${pathToFileURL(outPath).href}\r\n`;
+    const cop = run("wl-copy", ["--type", "text/uri-list"], Buffer.from(uriList));
     if (cop.error || cop.status !== 0) {
       const stderr = cop.stderr?.toString().trim() || cop.error?.message || "unknown error";
       return fail(`wl-copy failed: ${stderr}`);
     }
-    notify("图像压缩成功", `${summary}；已复制到剪贴板`);
+    notify("图像压缩成功", `${summary}；已复制文件路径到剪贴板`);
   } else {
     notify("图像压缩完成", `${summary}；剪贴板保持不变`);
   }
@@ -230,7 +232,7 @@ function main() {
       `clipboard-compress: ${type} (${kb(input.length)}) -> ${outPath} (${kb(
         outSize
       )}, q=${opts.quality}, ${elapsed.toFixed(0)} ms)` +
-        (opts.keep ? " [clipboard unchanged]" : " [copied to clipboard]")
+        (opts.keep ? " [clipboard unchanged]" : " [copied file URI to clipboard]")
     );
   }
   return 0;
