@@ -187,6 +187,32 @@ in
     after = [ "postgresql.target" ];
   };
 
+  # 定期压缩 state_groups_state，减少行数、缩小数据库
+  systemd.services.synapse-auto-compressor = {
+    description = "Compress Synapse state groups";
+    requires = [ "postgresql.target" ];
+    after = [ "postgresql.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      User = owner;
+      # 处理可能很慢，默认 90s 不够
+      TimeoutStartSec = "6h";
+      Nice = 10;
+      IOWeight = 50;
+      ExecStart = "${pkgs.rust-synapse-compress-state}/bin/synapse_auto_compressor -p 'host=/run/postgresql dbname=matrix-synapse user=matrix-synapse' -c 500 -n 1000";
+    };
+  };
+
+  systemd.timers.synapse-auto-compressor = {
+    description = "Periodically compress Synapse state groups";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 04:00:00";
+      Persistent = true;
+      RandomizedDelaySec = "30m";
+    };
+  };
+
   services.nginx = {
     enable = true;
 
