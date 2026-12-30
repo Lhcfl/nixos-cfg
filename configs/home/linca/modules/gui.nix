@@ -30,6 +30,7 @@ in
       element-desktop
       funkcia.show-tray-items
       funkcia.chromium-markdown-reader
+      funkcia.clipboard-compress
       qq
     ];
 

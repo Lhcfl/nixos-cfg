@@ -3,6 +3,7 @@
   config,
   relativeByLinca,
   osConfig,
+  pkgs,
   ...
 }:
 let
@@ -96,7 +97,8 @@ in
     "XF86MonBrightnessDown".actions.spawn = "noctalia msg brightness-down";
 
     "Ctrl+Alt+A".title = "Take Screenshot";
-    "Ctrl+Alt+A".actions.spawn = "noctalia msg screenshot-region";
+    "Ctrl+Alt+A".actions.spawn =
+      "noctalia msg screenshot-region --no-save-to-file --pipe-to-command --pipe-command '${lib.getExe pkgs.funkcia.clipboard-compress} --stdin --quiet'";
   };
 
   programs.alacritty.settings.general.import = [ "themes/noctalia.toml" ];
