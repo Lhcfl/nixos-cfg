@@ -19,4 +19,5 @@ exec nix flake update \
     zen-browser \
     nur \
     crychic \
+    iets \
     # rust-overlay \
