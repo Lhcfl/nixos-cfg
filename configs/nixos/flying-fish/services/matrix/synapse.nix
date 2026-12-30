@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   ...
 }:
 let
@@ -47,6 +48,10 @@ in
       io.element.msc4512.proxy_url: "https://rtc.li7g.com/livekit/jwt-stelpolva"
     '';
   };
+
+  environment.systemPackages = with pkgs; [
+    rust-synapse-compress-state
+  ];
 
   funkcia.os.domains.mat = { };
 
