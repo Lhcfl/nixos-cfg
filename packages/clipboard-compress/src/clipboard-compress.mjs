@@ -9,7 +9,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const DEFAULT_QUALITY = 60;
 const OUT_DIR = "/tmp/compressed";
@@ -108,6 +108,53 @@ function pickImageType(types) {
   );
 }
 
+// When the clipboard holds a copied file (e.g. from a file manager), there is
+// no image/* target; instead the file URI is exposed via text/uri-list.
+// Read the first local image file referenced there.
+function readImageFromUriList(types) {
+  const uriType = types.find((t) => t.toLowerCase() === "text/uri-list");
+  if (!uriType) return null;
+
+  const pasted = run("wl-paste", ["--type", uriType]);
+  if (pasted.error || pasted.status !== 0) return null;
+
+  const lines = pasted.stdout
+    .toString()
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter((s) => s && !s.startsWith("#"));
+
+  for (const line of lines) {
+    let path;
+    try {
+      const url = new URL(line);
+      if (url.protocol !== "file:") continue;
+      path = fileURLToPath(url);
+    } catch {
+      continue;
+    }
+
+    try {
+      if (!statSync(path).isFile()) continue;
+    } catch {
+      continue;
+    }
+
+    const probe = run("file", ["-b", "--mime-type", "--", path]);
+    const mime = probe.status === 0 ? probe.stdout.toString().trim() : "";
+    const lower = mime.toLowerCase();
+    if (!lower.startsWith("image/") || lower === "image/svg+xml") continue;
+
+    try {
+      return { type: mime, data: readFileSync(path), path };
+    } catch {
+      continue;
+    }
+  }
+
+  return null;
+}
+
 function main() {
   let opts;
   try {
@@ -171,21 +218,27 @@ function main() {
 
     type = pickImageType(types);
     if (!type) {
-      return fail(
-        `clipboard does not contain an image. Available types: ${
-          types.length ? types.join(", ") : "(empty clipboard)"
-        }`
-      );
-    }
-
-    const pasted = run("wl-paste", ["--type", type]);
-    if (pasted.error || pasted.status !== 0) {
-      const stderr = pasted.stderr?.toString().trim() || pasted.error?.message || "unknown error";
-      return fail(`failed to read clipboard (${type}): ${stderr}`);
-    }
-    input = pasted.stdout;
-    if (!input || input.length === 0) {
-      return fail(`clipboard returned empty data for ${type}`);
+      const fileImage = readImageFromUriList(types);
+      if (fileImage) {
+        type = fileImage.type;
+        input = fileImage.data;
+      } else {
+        return fail(
+          `clipboard does not contain an image. Available types: ${
+            types.length ? types.join(", ") : "(empty clipboard)"
+          }`
+        );
+      }
+    } else {
+      const pasted = run("wl-paste", ["--type", type]);
+      if (pasted.error || pasted.status !== 0) {
+        const stderr = pasted.stderr?.toString().trim() || pasted.error?.message || "unknown error";
+        return fail(`failed to read clipboard (${type}): ${stderr}`);
+      }
+      input = pasted.stdout;
+      if (!input || input.length === 0) {
+        return fail(`clipboard returned empty data for ${type}`);
+      }
     }
   }
 
