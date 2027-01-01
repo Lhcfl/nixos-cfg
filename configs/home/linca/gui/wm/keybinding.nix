@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ lib, pkgs, ... }: {
   tessera.settings.keybinds = lib.mkMerge (
     lib.flatten [
       # Applications
@@ -21,7 +21,10 @@
       # Controls
       {
         "Print".actions.screenshot = { };
+        "Ctrl+Alt+A".title = "Take Screenshot";
         "Ctrl+Alt+A".actions = lib.mkDefault { screenshot = { }; };
+        "Ctrl+Alt+R".title = "Screen Record";
+        "Ctrl+Alt+R".actions.spawn = lib.getExe pkgs.funkcia.gui-screenrec;
         "Mod+Q".actions.window-close = { };
         "Alt+F4".actions.window-close = { };
         "Mod+Delete".actions.session-quit = { };

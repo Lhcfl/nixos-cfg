@@ -27,11 +27,12 @@ in
     home.packages = with pkgs; [
       telegram-desktop
       gradia # 截图和编辑工具
-      element-desktop
       funkcia.show-tray-items
       funkcia.chromium-markdown-reader
       funkcia.clipboard-compress
+      funkcia.gui-screenrec
       qq
+      wl-screenrec
     ];
 
     funkcia.hm.gui = {
