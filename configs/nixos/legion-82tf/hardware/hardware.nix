@@ -76,12 +76,18 @@
       "/media/c" = {
         device = "/dev/disk/by-label/Windows";
         fsType = "ntfs3";
-        options = [ "ro" ];
+        options = [
+          "ro"
+          "nofail"
+        ];
       };
       "/media/d" = {
         device = "/dev/disk/by-label/Data";
         fsType = "ntfs3";
-        options = [ "ro" ];
+        options = [
+          "ro"
+          "nofail"
+        ];
       };
       "/media/share" = {
         device = "/dev/disk/by-label/shared-data";
@@ -90,6 +96,7 @@
           "gid=${toString config.users.groups.wheel.gid}"
           "dmask=002"
           "fmask=113"
+          "nofail"
         ];
       };
     };

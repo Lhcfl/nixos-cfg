@@ -83,8 +83,7 @@
           # 默认依赖，只依赖 NOCOW 子卷所在的挂载和目标路径的挂载。
           before = lib.optional isMount mountUnit;
           unitConfig.DefaultDependencies = !isMount;
-          unitConfig.RequiresMountsFor =
-            if isMount then [ cfg.target ] else [ entry.source ];
+          unitConfig.RequiresMountsFor = if isMount then [ cfg.target ] else [ entry.source ];
 
           # link 模式直接把 source 换成软链接，不需要赶在 local-fs.target 之前。
           after = lib.optional (!isMount) "local-fs.target";

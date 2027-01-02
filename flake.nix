@@ -113,6 +113,10 @@
 
     linquebot_rs.url = "github:Lhcfl/Linquebot_rs";
 
+    nephren.url = "github:Lhcfl/nephren";
+    nephren.inputs.nixpkgs.follows = "nixpkgs";
+    nephren.inputs.rust-overlay.follows = "rust-overlay";
+
     shell-auto-pi.url = "github:Lhcfl/shell-auto-pi";
     shell-auto-pi.inputs.nixpkgs.follows = "nixpkgs";
 

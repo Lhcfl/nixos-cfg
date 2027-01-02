@@ -81,11 +81,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798792484,
-        "narHash": "sha256-efR4ZPQ7ejyyUw5vewkuuUrrP7gRT2h/xiK1Zjm9ujg=",
+        "lastModified": 1798845682,
+        "narHash": "sha256-p89XtcRYtvj3YQU/1+ucQIxjSwdrB7yFqhYk6XJ5ncE=",
         "owner": "crychic-dev",
         "repo": "crychic",
-        "rev": "4d3caab4828f4b3c1df0c40e2920d1b39e932339",
+        "rev": "0dcd66b2eb3597308414225bf8fed65fde00fcdd",
         "type": "github"
       },
       "original": {
@@ -449,6 +449,29 @@
         "type": "github"
       }
     },
+    "nephren": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": [
+          "rust-overlay"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798831332,
+        "narHash": "sha256-Y/gMILs8MHAXw2Iz7JsXgk1hCZL3lKi7LhGPobMDsw4=",
+        "owner": "Lhcfl",
+        "repo": "nephren",
+        "rev": "a9f54eacb3413716b7e34a7f3188aa5b4332bf31",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Lhcfl",
+        "repo": "nephren",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -698,6 +721,7 @@
         "linquebot_rs": "linquebot_rs",
         "llm-agents": "llm-agents",
         "misskey-media-proxy": "misskey-media-proxy",
+        "nephren": "nephren",
         "nix-index-database": "nix-index-database",
         "nix-kdl": "nix-kdl",
         "nixos-hardware": "nixos-hardware",
